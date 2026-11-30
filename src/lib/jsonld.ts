@@ -57,7 +57,7 @@ export function personSchema() {
     description: profile.intro[0],
     url: `${SITE_URL}/`,
     mainEntityOfPage: `${SITE_URL}/profile/`,
-    image: `${SITE_URL}/portrait-720.jpg`,
+    image: `${SITE_URL}/portrait-smu-960.jpg`,
     email: `mailto:${profile.contact.email}`,
     telephone: profile.contact.phone,
     worksFor: { "@id": ORG_ID },

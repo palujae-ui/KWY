@@ -20,7 +20,7 @@ export const revalidate = 10;
 export const metadata: Metadata = {
   title: "정책·기고",
   description:
-    "금융위원회 신용평가체계 개편 T/F 위원·새출발기금 심사위원장 등 정책 활동, 내일신문 「경제시평」 연재 칼럼, 언론 인용·방송 출연 및 학술지 편집 활동.",
+    "금융감독원 포용금융 체감성과 TF·금융위원회 신용평가체계 개편 T/F 위원·새출발기금 심사위원장 등 정책 활동, 내일신문 「경제시평」 연재 칼럼, 언론 인용·방송 출연 및 학술지 편집 활동.",
   alternates: { canonical: "/insights/", types: { "application/rss+xml": "/rss.xml" } },
   openGraph: { ...baseOpenGraph, url: "/insights/" },
 };
@@ -46,68 +46,70 @@ export default async function InsightsPage() {
         desc="정책 자문 활동과 내일신문 「경제시평」 연재 칼럼, 언론 인용, 학술지 편집 활동입니다. 모든 항목은 1차 출처를 함께 표기했습니다."
       />
 
-      {/* 정책 자문 */}
-      <section className="section-y border-b border-slate-200/80">
+      {/* 정책 활동 — 기관 · 역할 · 공개 근거 */}
+      <section className="section-y border-b border-slate-200">
         <div className="container-kwy">
-          <SectionTitle kicker="Policy" title="정책 자문" />
+          <SectionTitle
+            kicker="Policy"
+            title="정책 활동"
+            desc="기관과 역할, 그리고 확인할 수 있는 공개 근거를 함께 적었습니다."
+          />
 
-          <div className="space-y-8">
+          <ul className="ruled border-y border-slate-200">
             {policyActivities.map((a) => (
-              <article
-                key={a.title}
-                className="bg-white rounded-3xl border border-slate-200/80 p-8 md:p-10 shadow-xs hover:shadow-md transition-all"
-              >
-                <div className="flex flex-wrap items-center gap-2 mb-3">
-                  <span className="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-semibold">
-                    {a.org}
-                  </span>
-                  <span className="num text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
-                    {a.date}
-                  </span>
+              <li key={a.title} className="py-8 grid gap-4 md:grid-cols-[200px_minmax(0,1fr)] md:gap-10">
+                <div>
+                  <p className="font-serif text-lg font-semibold text-slate-900">{a.org}</p>
+                  <p className="mt-1 text-sm text-blue-600 font-medium">{a.role}</p>
                 </div>
 
-                <h3 className="font-extrabold text-2xl md:text-3xl text-slate-900 leading-snug">
-                  {a.title}
-                </h3>
-                <p className="text-sm font-semibold text-blue-700 mt-2">
-                  {a.role}
-                </p>
+                <div className="min-w-0">
+                  <h3 className="text-xl md:text-[1.4rem] leading-snug">{a.title}</h3>
+                  <p className="prose-kwy mt-3 text-slate-700 text-base leading-[1.85]">{a.summary}</p>
 
-                <div className="prose-kwy mt-6 text-slate-600 text-base leading-relaxed space-y-3">
-                  {a.body.map((p, i) => (
-                    <p key={i}>{p}</p>
-                  ))}
-                </div>
+                  {(a.body.length > 0 || a.quote) && (
+                    <details className="group mt-4">
+                      <summary className="cursor-pointer list-none inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 min-h-9">
+                        <span className="group-open:hidden">자세히 보기 +</span>
+                        <span className="hidden group-open:inline">접기 −</span>
+                      </summary>
+                      <div className="prose-kwy mt-3 text-slate-600 text-[0.95rem] leading-[1.85] space-y-3">
+                        {a.body.map((p, i) => (
+                          <p key={i}>{p}</p>
+                        ))}
+                      </div>
+                      {a.quote && (
+                        <blockquote className="prose-kwy mt-5 pl-5 border-l-2 border-slate-300 text-slate-600 text-sm leading-relaxed">
+                          {a.quote}
+                        </blockquote>
+                      )}
+                    </details>
+                  )}
 
-                {a.quote && (
-                  <blockquote className="mt-8 bg-blue-50/60 border-l-4 border-blue-600 p-6 rounded-r-2xl text-slate-700 text-sm md:text-base leading-relaxed">
-                    <p>{a.quote}</p>
-                  </blockquote>
-                )}
-
-                <p className="mt-6 text-xs text-slate-500 font-medium flex flex-wrap items-center gap-x-1 gap-y-1">
-                  <span>출처</span>
-                  {a.sources.map((s, i) => (
-                    <span key={s.label} className="inline-flex items-center">
-                      {i > 0 && <span className="text-slate-300 mr-1">·</span>}
-                      {s.url ? (
+                  <p className="mt-4 text-sm flex flex-wrap items-center gap-x-5 gap-y-1">
+                    <span className="text-xs font-semibold tracking-[0.12em] text-slate-400">공개 근거</span>
+                    {a.sources.map((s) =>
+                      s.url ? (
                         <a
+                          key={s.label}
                           href={s.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center min-h-11 md:min-h-0 text-blue-600 hover:underline font-semibold"
+                          className="link inline-flex items-center min-h-9"
                         >
                           {s.label} ↗
                         </a>
                       ) : (
-                        <span className="text-slate-600 font-semibold">{s.label}</span>
-                      )}
-                    </span>
-                  ))}
-                </p>
-              </article>
+                        <span key={s.label} className="text-slate-600">
+                          {s.label}
+                        </span>
+                      )
+                    )}
+                  </p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -232,6 +234,7 @@ export default async function InsightsPage() {
                   {m.context}
                 </p>
 
+                {m.quotes.length > 0 && (
                 <div className="mt-6 space-y-3">
                   {m.quotes.map((q, i) => (
                     <blockquote
@@ -242,6 +245,7 @@ export default async function InsightsPage() {
                     </blockquote>
                   ))}
                 </div>
+                )}
 
                 <p className="mt-6 text-xs text-slate-500 font-medium">
                   {m.reporter && <span>{m.reporter} · </span>}
@@ -253,6 +257,17 @@ export default async function InsightsPage() {
                   >
                     기사 원문 ↗
                   </a>
+                  {m.links?.map((l) => (
+                    <a
+                      key={l.url}
+                      href={l.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center min-h-11 md:min-h-0 ml-4 text-blue-600 hover:underline font-semibold"
+                    >
+                      {l.label} ↗
+                    </a>
+                  ))}
                 </p>
               </article>
             ))}

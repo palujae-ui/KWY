@@ -4,6 +4,7 @@ import { getPublications } from "@/lib/content";
 import PageHero from "@/components/PageHero";
 import ResearchList from "@/components/ResearchList";
 import BackToTop from "@/components/BackToTop";
+import { forthcoming } from "@/data/selected";
 import JsonLd from "@/components/JsonLd";
 import { researchListSchema, breadcrumbSchema } from "@/lib/jsonld";
 
@@ -30,6 +31,20 @@ export default async function ResearchPage() {
 
       <section className="section-y">
         <div className="container-kwy">
+          <aside
+            aria-label="게재 확정 논문"
+            className="mb-12 grid gap-2 md:grid-cols-[140px_minmax(0,1fr)] md:gap-8 bg-white border border-slate-200 px-6 py-5"
+          >
+            <p className="text-xs font-semibold tracking-[0.14em] text-blue-600 md:pt-1">{forthcoming.status}</p>
+            <div>
+              <p className="font-serif text-[1.05rem] font-semibold text-slate-900 leading-snug">
+                「{forthcoming.title}」
+              </p>
+              <p className="mt-1 text-sm text-slate-600">
+                {forthcoming.authors} · {forthcoming.venue} · {forthcoming.note}
+              </p>
+            </div>
+          </aside>
           <ResearchList publications={publications} />
         </div>
       </section>

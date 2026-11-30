@@ -39,12 +39,17 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-700 font-sans selection:bg-blue-600 selection:text-white">
+      <body className="min-h-full flex flex-col bg-bg text-slate-700 font-sans">
         {/* 사이트 전역 엔티티: 인물·소속·사이트. 페이지별 스키마는 각 page.tsx 에서 @id 로 참조한다. */}
         <JsonLd data={[personSchema(), organizationSchema(), websiteSchema()]} />
         <SiteChrome>{children}</SiteChrome>

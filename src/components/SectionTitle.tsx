@@ -8,16 +8,12 @@ export default function SectionTitle({
   desc?: string;
 }) {
   return (
-    <div className="mb-10">
-      {kicker && (
-        <span className="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-mono font-semibold tracking-wider uppercase border border-blue-200/60 mb-3">
-          {kicker}
-        </span>
+    <div className="mb-10 md:mb-12">
+      {kicker && <p className="kicker mb-4">{kicker}</p>}
+      <h2 className="text-[1.75rem] md:text-[2.1rem] leading-tight">{title}</h2>
+      {desc && (
+        <p className="prose-kwy mt-4 text-slate-600 text-[0.98rem] leading-[1.85]">{desc}</p>
       )}
-      <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
-        {title}
-      </h2>
-      {desc && <p className="prose-kwy mt-3 text-slate-600 text-base leading-relaxed">{desc}</p>}
     </div>
   );
 }

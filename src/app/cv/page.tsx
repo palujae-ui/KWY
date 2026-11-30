@@ -40,8 +40,8 @@ export default async function CvPage() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex items-center gap-6">
             <Portrait
-              size={360}
-              className="w-24 h-24 md:w-28 md:h-28 rounded-2xl border border-slate-200 object-cover shrink-0 shadow-xs"
+              size={480}
+              className="w-24 md:w-28 h-auto aspect-[3/4] border border-slate-200 object-cover shrink-0"
             />
             <div>
               <span className="inline-block px-3 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-mono font-semibold mb-2">

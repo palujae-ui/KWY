@@ -10,6 +10,8 @@ export type PolicyActivity = {
   role: string;
   org: string;
   date: string;
+  /** 한 줄 요약 — 목록에 표시 (2026.12 교수님 문구) */
+  summary: string;
   body: string[];
   /** 1차 출처. 여러 곳이면 신뢰도 높은 순으로 나열한다. */
   sources: { label: string; url?: string }[];
@@ -18,10 +20,41 @@ export type PolicyActivity = {
 
 export const policyActivities: PolicyActivity[] = [
   {
-    title: "금융위원회 「신용평가체계 개편 T/F」",
-    role: "TF위원 (2026.1~)",
+    title: "중소금융업권 포용금융 체감성과 측정·환류 TF",
+    role: "TF 위원",
+    org: "금융감독원",
+    date: "",
+    summary:
+      "차주가 지원 이후 체감하는 변화를 측정하고 상품·서비스 개선에 반영하는 방안을 논의했습니다.",
+    body: [],
+    sources: [
+      {
+        label: "금감원 공개 발표 (KDI 경제정보센터 수록)",
+        url: "https://eiec.kdi.re.kr/policy/materialView.do?depth1=&depth2=&device=pc&num=289130&pg=1&pp=40&search_txt=%EC%A7%80%EC%88%98&topic=&type=A",
+      },
+    ],
+  },
+  {
+    title: "금융기본권 정책토론회",
+    role: "발제",
+    org: "국회",
+    date: "",
+    summary:
+      "공급 실적과 함께 지원 이후의 신용 회복을 평가하는 방안을 제안했습니다.",
+    body: [],
+    sources: [
+      {
+        label: "국회 공식 발제 기록",
+        url: "https://ampos.nanet.go.kr/materialSeminarDetail.do?control_no=PAMP10000000081264",
+      },
+    ],
+  },
+  {
+    title: "신용평가체계 개편 T/F",
+    role: "TF 위원 (2026.1~)",
     org: "금융위원회",
     date: "2026",
+    summary: "금융이력이 부족한 소상공인을 위한 신용평가 방안을 논의했습니다.",
     body: [
       "금융위원회는 2026년 4월 9일 제3차 「신용평가체계 개편 T/F」 회의를 열고 「소상공인 신용평가체계 도입방안」을 발표했습니다. 유경원 교수는 학계 전문가로 구성된 TF위원으로 참여하고 있습니다.",
       "이 T/F가 다루는 소상공인 특화 신용평가체계(SCB)는 금융이력이 부족한 소상공인이 기존 신용평가 방식에서 구조적으로 불리하게 평가되는 문제를 다룹니다. 매출·업종·상권 등 비금융정보로 미래 성장성을 평가하는 방식으로, 2026년 하반기부터 7개 은행의 소상공인 대출 약 1.8조원에 우선 시범 적용됩니다. 개인사업자 대출의 약 90%가 담보·보증대출(2025년 기준 담보 79.8%, 보증·기타 10.6%, 신용 9.6%)에 머물러 있다는 것이 도입 배경입니다.",
@@ -45,6 +78,7 @@ export const policyActivities: PolicyActivity[] = [
     role: "위원장 (2026.3~)",
     org: "한국자산관리공사 · 새출발기금",
     date: "2026",
+    summary: "코로나19 피해 소상공인·자영업자 채무조정 심사위원회를 이끌고 있습니다.",
     body: [
       "새출발기금은 코로나19 피해 소상공인·자영업자의 채무를 조정하는 정부 채무조정 프로그램입니다. 유경원 교수는 심사위원회 위원장을 맡아 채무조정 심사 기준과 운영을 총괄하고 있습니다.",
       "개인파산·채무조정의 결정요인(2006, 2015)과 서민금융 효율성(2016)에 대한 그의 실증연구가 실제 채무조정 정책의 심사 현장으로 이어진 사례입니다.",
@@ -160,7 +194,32 @@ export type MediaAppearance = {
   context: string;
   quotes: string[];
   relatedTopic?: string;
+  /** 기사 외에 함께 걸 공식 기록 */
+  links?: { label: string; url: string }[];
 };
+
+/**
+ * 기사 소개 정정 (2026.12 교수님 요청) — DB(media_appearances) 값보다 우선한다.
+ * 키 = 기사 URL에 포함된 고유 문자열. 분석 기간·수치가 담긴 요약·인용을 빼고 아래 소개로 대체.
+ */
+export const mediaPatches: Record<string, Partial<MediaAppearance>> = {
+  "20260923500238": {
+    context:
+      "유경원 교수는 정책서민금융의 성과를 공급액뿐 아니라 지원 이후의 신용 회복과 제도권 금융 이용으로도 평가해야 한다고 제안했습니다.",
+    quotes: [],
+    links: [
+      {
+        label: "국회 공식 발제 기록",
+        url: "https://ampos.nanet.go.kr/materialSeminarDetail.do?control_no=PAMP10000000081264",
+      },
+    ],
+  },
+};
+
+export function applyMediaPatch(m: MediaAppearance): MediaAppearance {
+  const key = Object.keys(mediaPatches).find((k) => m.url.includes(k));
+  return key ? { ...m, ...mediaPatches[key] } : m;
+}
 
 export const mediaAppearances: MediaAppearance[] = [
   {

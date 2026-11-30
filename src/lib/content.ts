@@ -6,6 +6,7 @@ import {
   type Column,
   type VideoItem,
   type MediaAppearance,
+  applyMediaPatch,
 } from "@/data/insights";
 import {
   publications as fallbackPubs,
@@ -179,8 +180,8 @@ export async function getMedia(): Promise<MediaAppearance[]> {
       .from("media_appearances")
       .select("headline, outlet, reporter, date, url, context, quotes, related_topic")
       .order("sort_order", { ascending: true });
-    if (error || !data || data.length === 0) return fallbackMedia;
-    return data.map((r) => ({
+    if (error || !data || data.length === 0) return fallbackMedia.map(applyMediaPatch);
+    return data.map((r) => applyMediaPatch({
       headline: r.headline,
       outlet: r.outlet,
       reporter: r.reporter ?? undefined,
@@ -191,7 +192,7 @@ export async function getMedia(): Promise<MediaAppearance[]> {
       relatedTopic: r.related_topic ?? undefined,
     }));
   } catch {
-    return fallbackMedia;
+    return fallbackMedia.map(applyMediaPatch);
   }
 }
 
