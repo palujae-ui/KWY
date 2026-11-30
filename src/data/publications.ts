@@ -105,7 +105,7 @@ export const publications: Publication[] = [
   { id: 47, title: "위험분담(risk-sharing)제도 구축: 보증제도를 중심으로", venue: "한국은행", ym: "200506", type: "보고서", topics: ["서민금융·신용"] },
   { id: 48, title: "금융시장에서의 모럴해저드 현상과 정책과제", venue: "금융경제총서", ym: "200412", type: "보고서", topics: ["통화·금융정책"] },
   { id: 49, title: "우리나라 가계의 예비적 자산선택에 관한 실증분석", venue: "경제분석", ym: "200409", type: "국내저널", topics: ["가계저축·자산"] },
-  { id: 50, title: "Cross-country Analysis of Household Responses to Adult Mortality in Rural Sub-Saharan Africa: Implications for HIV/AIDS Migration and Rural Development Policies", venue: "International Development Working Paper", ym: "200407", type: "보고서", topics: ["산업·기타"] },
+  { id: 50, title: "Cross-country Analysis of Household Responses to Adult Mortality in Rural Sub-Saharan Africa: Implications for HIV/AIDS Mitigation and Rural Development Policies", venue: "International Development Working Paper", ym: "200407", type: "보고서", topics: ["산업·기타"] },
   { id: 51, title: "Rural-urban Migration Decisions in China: Evidence from Rural Household Panel Data", venue: "대외경제연구", ym: "200406", type: "국내저널", topics: ["산업·기타"] },
   { id: 52, title: "Emergence of Wealth Inequality in China: Evidence from Rural Household Survey, 1986-2000", venue: "대외경제연구", ym: "200312", type: "국내저널", topics: ["소득분배"] },
   { id: 53, title: "사회개발지출의 재원조달방안", venue: "한국개발연구원", ym: "1997", type: "보고서", topics: ["소득분배"] },

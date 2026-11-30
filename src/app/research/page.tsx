@@ -11,7 +11,7 @@ import { researchListSchema, breadcrumbSchema } from "@/lib/jsonld";
 export const metadata: Metadata = {
   title: "연구",
   description:
-    "유경원 교수의 논문·보고서. 가계부채, 가계저축, 인구고령화, 서민금융·신용평가, 소득분배 분야.",
+    "유경원 교수의 논문·보고서 전체 목록. 가계금융(소비·저축·부채)과 포용금융(금융 접근·채무조정·신용평가), 고령화와 금융제도, 소득분배 연구를 주제·유형별로 찾을 수 있습니다.",
   alternates: { canonical: "/research/", types: { "application/rss+xml": "/rss.xml" } },
   openGraph: { ...baseOpenGraph, url: "/research/" },
 };

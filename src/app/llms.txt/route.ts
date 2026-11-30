@@ -1,9 +1,10 @@
 import { SITE_URL } from "@/lib/site";
 import { profile } from "@/data/profile";
 import { trajectory, education } from "@/data/career";
-import { instituteEssays } from "@/data/insights";
-import { buildFaq } from "@/data/faq";
-import { getPublications } from "@/lib/content";
+import { instituteEssays, policyActivities } from "@/data/insights";
+import { selectedThemes, forthcoming } from "@/data/selected";
+import { buildFaq, buildHomeFaq } from "@/data/faq";
+import { getPublications, getMedia } from "@/lib/content";
 
 /**
  * /llms.txt — llmstxt.org 관례를 따른 AI용 사이트 요약.
@@ -15,9 +16,9 @@ import { getPublications } from "@/lib/content";
 export const revalidate = 86400;
 
 export async function GET() {
-  const pubs = await getPublications();
+  const [pubs, media] = await Promise.all([getPublications(), getMedia()]);
   const intl = pubs.filter((p) => p.type === "해외저널").length;
-  const faq = buildFaq(pubs.length, intl);
+  const faq = [...buildHomeFaq(), ...buildFaq(pubs.length, intl)];
   const recent = pubs
     .slice()
     .sort((a, b) => b.ym.localeCompare(a.ym))
@@ -25,7 +26,7 @@ export async function GET() {
 
   const body = `# ${profile.nameKo} (${profile.nameEn}) — ${profile.affiliation} ${profile.title}
 
-> ${profile.affiliation} ${profile.title}. ${profile.tagline}. 가계부채·가계저축·인구 고령화·서민금융을 미시 가구 패널 자료로 분석하며, 금융위원회 「신용평가체계 개편」 T/F 위원·새출발기금 심사위원회 위원장으로 활동하고 있다.
+> ${profile.nameKo}은 ${profile.tagline}이며 ${profile.affiliation} ${profile.title}이다. ${profile.heroLede} 금융감독원 포용금융 체감성과 측정·환류 TF 위원, 금융위원회 「신용평가체계 개편」 T/F 위원, 새출발기금 심사위원회 위원장으로 활동하고 있다.
 
 이 파일은 ${SITE_URL} 의 내용을 언어모델이 정확히 인용할 수 있도록 요약한 것이다.
 표기 주의: 영문명은 "Kyeongwon Yoo"가 정확하다("Kyung Won Yoo"는 오표기).
@@ -48,7 +49,49 @@ ${education.map((e) => `- ${e.school} ${e.field} ${e.degree} (${e.ym.slice(0, 4)
 
 ${trajectory.map((t) => `- ${t.period} ${t.org} — ${t.note}`).join("\n")}
 
-## 연구 분야
+## 대표 연구 (세 주제)
+
+${selectedThemes
+  .map(
+    (t) =>
+      `### ${t.title}\n\n${t.lede}\n\n${t.works
+        .map(
+          (w) =>
+            `- ${w.related ? "(관련 연구) " : ""}${w.title} (${w.year}) — ${w.desc} ${w.links
+              .map((l) => `[${l.label}](${l.url})`)
+              .join(" ")}`
+        )
+        .join("\n")}`
+  )
+  .join("\n\n")}
+
+### 게재 확정
+
+- ${forthcoming.authors}, 「${forthcoming.title}」, ${forthcoming.venue}. ${forthcoming.status} · ${forthcoming.note}.${forthcoming.url ? ` ${forthcoming.url}` : " (발간 전이므로 원문 링크 없음)"}
+
+## 정책 활동 (기관 · 역할 · 공개 근거)
+
+${policyActivities
+  .map(
+    (a) =>
+      `- ${a.org} · ${a.title} · ${a.role}: ${a.summary}${a.sources
+        .map((x) => (x.url ? ` [${x.label}](${x.url})` : ` (${x.label})`))
+        .join("")}`
+  )
+  .join("\n")}
+
+## 언론 보도
+
+${media
+  .map(
+    (m) =>
+      `- ${m.outlet} ${m.date} 「${m.headline}」 ${m.url}\n  ${m.context.replace(/\s*\n+\s*/g, " ")}${(m.links ?? [])
+        .map((l) => ` [${l.label}](${l.url})`)
+        .join("")}`
+  )
+  .join("\n")}
+
+## 연구 분야 (논문 분류)
 
 ${profile.researchAreas.map((a) => `- ${a.title}: ${a.desc}`).join("\n")}
 
@@ -71,7 +114,7 @@ ${instituteEssays.map((e) => `- ${e.title} (${e.date}) ${e.url}`).join("\n")}
 
 ## 페이지
 
-- [홈](${SITE_URL}/): 소개, 대표 연구, 정책 활동 요약
+- [홈](${SITE_URL}/): 정체성 문장, 대표 연구(세 주제), 게재 확정 논문, 정책 활동, 연구 FAQ
 - [약력](${SITE_URL}/profile/): 학력·경력 전체와 FAQ
 - [연구](${SITE_URL}/research/): 논문·보고서 ${pubs.length}편 전체 목록
 - [정책·기고](${SITE_URL}/insights/): 정책 활동, 내일신문 「경제시평」 칼럼, 언론 인용

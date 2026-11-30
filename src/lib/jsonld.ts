@@ -9,6 +9,8 @@ import { SITE_URL } from "@/lib/site";
 import { profile } from "@/data/profile";
 import { education, career } from "@/data/career";
 import { publications, type Publication } from "@/data/publications";
+import { selectedThemes, forthcoming } from "@/data/selected";
+import { policyActivities, type MediaAppearance } from "@/data/insights";
 
 /** 사이트 전체에서 이 URI 하나로 인물을 가리킨다(엔티티 통합). */
 export const PERSON_ID = `${SITE_URL}/#person`;
@@ -54,7 +56,9 @@ export function personSchema() {
     givenName: "경원",
     familyName: "유",
     jobTitle: profile.title,
-    description: profile.intro[0],
+    // 첫 문장 = 사이트 전체의 정체성 문장(홈 h1과 동일). 답변엔진이 "누구인가"에 그대로 쓴다.
+    description: `${profile.nameKo}은 가계금융과 포용금융을 연구하는 경제학자로, ${profile.affiliation} ${profile.title}입니다. ${profile.heroLede}`,
+    disambiguatingDescription: `${profile.affiliation} ${profile.title}(경제학 박사, Michigan State University). 한국개발연구원·한국은행·보험연구원 출신.`,
     url: `${SITE_URL}/`,
     mainEntityOfPage: `${SITE_URL}/profile/`,
     image: `${SITE_URL}/portrait-smu-960.jpg`,
@@ -83,7 +87,20 @@ export function personSchema() {
       about: e.field,
       recognizedBy: { "@type": "CollegeOrUniversity", name: e.school },
     })),
-    knowsAbout: profile.researchAreas.map((a) => a.title),
+    knowsAbout: Array.from(
+      new Set([
+        "가계금융",
+        "포용금융",
+        ...selectedThemes.map((t) => t.title),
+        ...profile.researchAreas.map((a) => a.title),
+        "정책서민금융 성과 평가",
+        "소상공인 신용평가",
+        "채무조정",
+        "디지털 금융소외",
+        "Household Finance",
+        "Financial Inclusion",
+      ])
+    ),
     knowsLanguage: ["ko", "en"],
     hasOccupation: {
       "@type": "Occupation",
@@ -92,12 +109,24 @@ export function personSchema() {
     },
     // 현직 위원·임원직 — "지금 무슨 일을 하는 사람인가"에 대한 답의 근거.
     // schema.org 권장 형태는 OrganizationRole 로 기간을 감싸는 것이다.
-    memberOf: current.map((c) => ({
-      "@type": "OrganizationRole",
-      roleName: c.role,
-      startDate: toIsoMonth(c.from),
-      memberOf: { "@type": "Organization", name: c.org },
-    })),
+    memberOf: [
+      ...current.map((c) => ({
+        "@type": "OrganizationRole",
+        roleName: c.role,
+        startDate: toIsoMonth(c.from),
+        memberOf: { "@type": "Organization", name: c.org },
+      })),
+      // 이력서(career)에 시작 시점이 없는 활동은 공개 근거 URL 과 함께 넣는다.
+      ...policyActivities
+        .filter((a) => a.org === "금융감독원")
+        .map((a) => ({
+          "@type": "OrganizationRole",
+          roleName: a.role,
+          description: a.summary,
+          memberOf: { "@type": "GovernmentOrganization", name: `${a.org} ${a.title}` },
+          ...(a.sources[0]?.url ? { subjectOf: { "@type": "WebPage", url: a.sources[0].url } } : {}),
+        })),
+    ],
     award: awards,
     sameAs: SAME_AS,
   };
@@ -253,5 +282,112 @@ export function insightsSchema(
         },
       })),
     },
+  };
+}
+
+
+/** 링크 URL에서 DOI 를 뽑는다(doi.org 링크만). */
+function doiOf(url: string): string | null {
+  const m = url.match(/doi\.org\/(10\.[^?#]+)/);
+  return m ? m[1] : null;
+}
+
+/**
+ * 홈 — 대표 연구(세 주제)와 게재 확정 논문.
+ * 각 연구에 공개 출처 URL·DOI 를 붙여 답변엔진이 1차 출처로 연결할 수 있게 한다.
+ */
+export function homeSchema() {
+  const works = selectedThemes.flatMap((t) =>
+    t.works.map((w) => {
+      const doi = w.links.map((l) => doiOf(l.url)).find(Boolean);
+      return {
+        "@type": "ScholarlyArticle",
+        name: w.title,
+        headline: w.title,
+        description: w.desc,
+        datePublished: w.year,
+        author: { "@id": PERSON_ID },
+        about: t.title,
+        url: w.links[0].url,
+        ...(w.links.length > 1 ? { sameAs: w.links.slice(1).map((l) => l.url) } : {}),
+        ...(doi ? { identifier: { "@type": "PropertyValue", propertyID: "DOI", value: doi } } : {}),
+      };
+    })
+  );
+
+  const accepted = {
+    "@type": "ScholarlyArticle",
+    name: forthcoming.title,
+    headline: forthcoming.title,
+    creativeWorkStatus: forthcoming.url ? "Published" : "Accepted",
+    author: [
+      { "@type": "Person", name: "정지수" },
+      { "@id": PERSON_ID },
+    ],
+    isPartOf: {
+      "@type": "PublicationIssue",
+      issueNumber: "2",
+      isPartOf: { "@type": "PublicationVolume", volumeNumber: "27", isPartOf: { "@type": "Periodical", name: "금융안정연구" } },
+    },
+    ...(forthcoming.url ? { url: forthcoming.url } : {}),
+    inLanguage: "ko-KR",
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${SITE_URL}/#page`,
+    url: `${SITE_URL}/`,
+    name: `${profile.nameKo} — 가계금융과 포용금융을 연구하는 경제학자`,
+    description: profile.heroLede,
+    inLanguage: "ko-KR",
+    isPartOf: { "@id": SITE_ID },
+    mainEntity: { "@id": PERSON_ID },
+    primaryImageOfPage: `${SITE_URL}/portrait-smu-960.jpg`,
+    hasPart: {
+      "@type": "ItemList",
+      name: "대표 연구",
+      numberOfItems: works.length + 1,
+      itemListElement: [...works, accepted].map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item,
+      })),
+    },
+  };
+}
+
+/**
+ * 정책·기고 — 정책 활동(기관·역할·공개 근거)과 언론 보도.
+ * 언론 기사는 유경원 교수가 쓴 글이 아니므로 author 가 아니라 mentions 로 연결한다.
+ */
+export function policyMediaSchema(media: MediaAppearance[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${SITE_URL}/insights/#policy`,
+    name: `${profile.nameKo} 정책 활동과 언론 보도`,
+    itemListElement: [
+      ...policyActivities.map((a) => ({
+        "@type": "OrganizationRole",
+        roleName: a.role,
+        description: a.summary,
+        memberOf: { "@type": "Organization", name: `${a.org} ${a.title}` },
+        member: { "@id": PERSON_ID },
+        ...(a.sources.find((x) => x.url)
+          ? { subjectOf: a.sources.filter((x) => x.url).map((x) => ({ "@type": "WebPage", name: x.label, url: x.url })) }
+          : {}),
+      })),
+      ...media.map((m) => ({
+        "@type": "NewsArticle",
+        headline: m.headline,
+        datePublished: m.date.replace(/\./g, "-"),
+        url: m.url,
+        publisher: { "@type": "NewsMediaOrganization", name: m.outlet },
+        abstract: m.context,
+        mentions: { "@id": PERSON_ID },
+        ...(m.links?.length ? { citation: m.links.map((l) => ({ "@type": "WebPage", name: l.label, url: l.url })) } : {}),
+      })),
+    ].map((item, i) => ({ "@type": "ListItem", position: i + 1, item })),
   };
 }

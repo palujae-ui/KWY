@@ -12,7 +12,7 @@ import SectionTitle from "@/components/SectionTitle";
 export const metadata: Metadata = {
   title: "약력",
   description:
-    "유경원 교수의 학력과 경력. 한국개발연구원(KDI), 한국은행, 보험연구원을 거쳐 상명대학교 경제금융학부 재직.",
+    "가계금융과 포용금융을 연구하는 유경원 교수의 학력·경력·정책 활동. 한국개발연구원(KDI), 한국은행, 보험연구원을 거쳐 상명대학교 경제금융학부 재직.",
   alternates: { canonical: "/profile/", types: { "application/rss+xml": "/rss.xml" } },
   openGraph: { ...baseOpenGraph, url: "/profile/" },
 };

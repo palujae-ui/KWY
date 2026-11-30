@@ -8,20 +8,24 @@ import { personSchema, organizationSchema, websiteSchema } from "@/lib/jsonld";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "유경원 | 상명대학교 경제금융학부",
+    default: "유경원 | 가계금융과 포용금융을 연구하는 경제학자 · 상명대학교",
     template: "%s | 유경원",
   },
   description:
-    "유경원(Kyeongwon Yoo) 상명대학교 경영경제대학 경제금융학부 교수. 가계부채·가계저축·인구고령화·서민금융 연구. KDI, 한국은행, 보험연구원을 거쳐 다수 논문 발표.",
+    "유경원(Kyeongwon Yoo) 상명대학교 경제금융학부 교수 — 가계금융과 포용금융을 연구하는 경제학자. 가계의 소득 위험 대비, 고령화와 금융제도, 금융 접근과 재기를 연구하며 금융감독원·금융위원회 TF 위원으로 활동합니다.",
   keywords: [
     "유경원",
     "Kyeongwon Yoo",
     "상명대학교",
     "경제금융학부",
+    "가계금융",
+    "포용금융",
     "가계부채",
     "가계저축",
     "서민금융",
     "신용평가",
+    "정책서민금융",
+    "금융소외",
   ],
   verification: {
     other: {

@@ -12,7 +12,7 @@ import PageHero from "@/components/PageHero";
 import SectionTitle from "@/components/SectionTitle";
 import VideoEmbed from "@/components/VideoEmbed";
 import JsonLd from "@/components/JsonLd";
-import { insightsSchema, breadcrumbSchema } from "@/lib/jsonld";
+import { insightsSchema, breadcrumbSchema, policyMediaSchema } from "@/lib/jsonld";
 
 // 칼럼은 DB에서 읽으므로, 저장 후 최대 10초 내 반영(관리자 저장 시 즉시 revalidate).
 export const revalidate = 10;
@@ -354,6 +354,7 @@ export default async function InsightsPage() {
       <JsonLd
         data={[
           insightsSchema(columns, instituteEssays),
+          policyMediaSchema(mediaAppearances),
           breadcrumbSchema([
             { name: "홈", path: "/" },
             { name: "정책·기고", path: "/insights/" },

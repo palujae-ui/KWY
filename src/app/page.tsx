@@ -8,6 +8,10 @@ import { profile as staticProfile } from "@/data/profile";
 import { getPublications, getProfile, getMedia } from "@/lib/content";
 import SectionTitle from "@/components/SectionTitle";
 import Portrait from "@/components/Portrait";
+import Faq from "@/components/Faq";
+import JsonLd from "@/components/JsonLd";
+import { buildHomeFaq } from "@/data/faq";
+import { homeSchema, faqSchema } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/", types: { "application/rss+xml": "/rss.xml" } },
@@ -31,6 +35,7 @@ export default async function Home() {
   ]);
 
   const [t1, tAccent, t2, t3] = staticProfile.heroTitle;
+  const faq = buildHomeFaq();
   const seoul = media.find((m) => m.url.includes("20260923500238"));
 
   const stats = [
@@ -323,6 +328,14 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <Faq
+        items={faq}
+        title="연구에 관한 질문"
+        desc="유경원 교수의 연구와 제안을 짧게 정리했습니다."
+      />
+
+      <JsonLd data={[homeSchema(), faqSchema(faq)]} />
     </>
   );
 }

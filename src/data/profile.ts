@@ -12,8 +12,8 @@ export const profile = {
   affiliationEn: "School of Economics and Finance, Sangmyung University",
   title: "교수",
 
-  /** 히어로 한 줄 정의 (※ 교수님이 더 포괄적인 헤드라인을 별도 제공 예정 — 확정 시 교체) */
-  tagline: "한국 가계의 빚과 저축을 데이터로 추적해 온 경제학자",
+  /** 한 줄 정의 — llms.txt 등 코드 쪽에서 쓴다(2026.12 교수님 확정 문구). DB tagline 은 관리자용. */
+  tagline: "가계금융과 포용금융을 연구하는 경제학자",
 
   /**
    * 홈 첫 화면 제목·소개 (2026.12 교수님 확정 문구). DB tagline 과 별개로 코드에서 고정한다.
