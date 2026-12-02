@@ -35,6 +35,22 @@ export const policyActivities: PolicyActivity[] = [
     ],
   },
   {
+    title: "상생금융지수 지표설계·체감도 조사 자문",
+    role: "연구 자문 (2026)",
+    org: "한국금융연구원",
+    date: "2026",
+    summary:
+      "금융회사의 지원 실적과 중소기업·소상공인의 금융이용 체감을 함께 평가하기 위해, 지표 측정방법과 체감도 조사 설계·결과 해석에 자문했습니다.",
+    body: [],
+    sources: [
+      {
+        label: "상생금융지수 사업 공식 발표",
+        url: "https://eiec.kdi.re.kr/policy/materialView.do?num=289339&pg=&pp=20&topic=O",
+      },
+      { label: "자문 이력: 유경원 교수 제공 (2026)" },
+    ],
+  },
+  {
     title: "금융기본권 정책토론회",
     role: "발제",
     org: "국회",

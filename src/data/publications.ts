@@ -5,6 +5,8 @@
  * 영문 제목/저널명은 번역하지 않고 원문 유지.
  */
 
+import cv from "./cv.json";
+
 export type PubType = "해외저널" | "국내저널" | "보고서" | "저서";
 
 export type Topic =
@@ -30,7 +32,7 @@ export type Publication = {
   featured?: boolean;
 };
 
-export const publications: Publication[] = [
+const legacyPublications: Publication[] = [
   // ── 최신분 (CV 2026.07 기준, 2019~2026) ──
   { id: 56, title: "중소기업 정책금융의 연체 및 졸업 결정요인 분석", venue: "예산정책연구", ym: "202606", type: "국내저널", topics: ["서민금융·신용", "산업·기타"] },
   { id: 57, title: "자산매입 후 임대 프로그램과 중소기업 성과지표의 연관성 분석: 지원규모의 역할을 중심으로", venue: "중소기업금융연구", ym: "202512", type: "국내저널", topics: ["서민금융·신용", "산업·기타"] },
@@ -112,6 +114,31 @@ export const publications: Publication[] = [
   { id: 54, title: "재정의 거시경제적 효과와 정책과제", venue: "한국개발연구원", ym: "1994", type: "보고서", topics: ["통화·금융정책"] },
   { id: 55, title: "미국의 예산과정과 재정운용", venue: "한국개발연구원", ym: "1992", type: "보고서", topics: ["통화·금융정책"] },
 ];
+
+/** 2026.12.02 저자 확인 CV와 홈페이지의 공통 서지. 게재 확정/저서는 별도 표시. */
+export const publications: Publication[] = cv.publications
+  .filter((p) => p.type !== "게재 확정" && p.type !== "저서")
+  .map((p) => ({
+    id: p.id,
+    title: p.title,
+    venue: p.venue,
+    ym: p.ym,
+    type: p.type as PubType,
+    topics: p.topics as Topic[],
+    award: legacyPublications.find((old) => old.id === p.id)?.award,
+  }));
+
+const titleKey = (title: string) => title.toLowerCase().replace(/[^a-z0-9가-힣]/g, "");
+
+/** 기존 DB의 추가 연구는 보존하고, 확인된 기존 서지는 CV 기준으로 동기화한다. */
+export function mergeCvPublications(rows: Publication[]): Publication[] {
+  const known = new Set(publications.map((p) => titleKey(p.title)));
+  const accepted = cv.publications.find((p) => p.type === "게재 확정")!;
+  return [
+    ...publications.map((p) => ({ ...p, featured: rows.find((r) => r.id === p.id)?.featured ?? featuredIds.includes(p.id) })),
+    ...rows.filter((r) => r.id > 77 && !known.has(titleKey(r.title)) && titleKey(r.title) !== titleKey(accepted.title)),
+  ];
+}
 
 export const ALL_TOPICS: Topic[] = [
   "가계부채",
