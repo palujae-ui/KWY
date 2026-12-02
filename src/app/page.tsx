@@ -105,12 +105,11 @@ export default async function Home() {
           </div>
 
           <figure className="order-1 md:order-2 w-[120px] sm:w-[160px] md:w-full">
-            <div className="relative">
-              <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 border border-slate-300" />
+            <div className="portrait-frame">
               <Portrait
                 size={960}
                 eager
-                className="relative block w-full h-auto aspect-[3/4] object-cover bg-slate-100"
+                className="block w-full h-auto aspect-[3/4] object-cover bg-slate-100"
               />
             </div>
             <figcaption className="hidden md:block mt-6 text-xs tracking-wide text-slate-500">
