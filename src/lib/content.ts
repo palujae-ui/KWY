@@ -122,16 +122,15 @@ export async function getProfile(): Promise<ProfileData> {
       affiliation: data.affiliation ?? fallbackProfile.affiliation,
       affiliationEn: data.affiliation_en ?? fallbackProfile.affiliationEn,
       title: data.title ?? fallbackProfile.title,
-      tagline: data.tagline ?? fallbackProfile.tagline,
-      intro: Array.isArray(data.intro) ? data.intro : [...fallbackProfile.intro],
+      // 공개 연구 정체성은 승인된 코드 문구를 사용한다. 연락처 등은 DB 편집을 유지한다.
+      tagline: fallbackProfile.tagline,
+      intro: [...fallbackProfile.intro],
       contact: {
         email: data.email ?? fallbackProfile.contact.email,
         phone: data.phone ?? fallbackProfile.contact.phone,
         office: data.office ?? fallbackProfile.contact.office,
       },
-      researchAreas: Array.isArray(data.research_areas)
-        ? data.research_areas
-        : fallbackProfile.researchAreas.map((a) => ({ ...a })),
+      researchAreas: fallbackProfile.researchAreas.map((a) => ({ ...a })),
     };
   } catch {
     return tsProfile();
