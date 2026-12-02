@@ -39,7 +39,7 @@ export default function BooksInProgress() {
 </div>
 </article>
 </div>
-<details className="kw-research-path"><summary>연구자·대학원생이 이 책에서 배우는 것</summary><p>『정책 성과평가의 실제』는 연구를 시작할 때 다음 질문을 차례로 점검하도록 안내합니다.</p><ol>
+<details className="kw-research-path"><summary>정책 성과평가의 실제 — 연구자·대학원생 안내</summary><p>『정책 성과평가의 실제』는 연구를 시작할 때 다음 질문을 차례로 점검하도록 안내합니다.</p><ol>
 <li>질문과 평가 대상: 무엇을 누구에게서 언제 확인할지 정합니다.</li>
 <li>자료와 비교 설계: 필요한 기록을 점검하고, 정책이 없었을 상황과 비교할 방법을 고릅니다.</li>
 <li>분석과 해석: 가정과 불확실성을 검토하고, 자료가 뒷받침하는 범위에서 결론을 씁니다.</li>
