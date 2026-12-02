@@ -7,6 +7,13 @@ export default function BooksInProgress() {
 <p className="kicker mb-4">Books in Progress</p>
 <h2 id="books-heading">집필 중인 책</h2>
 <p className="kw-books-intro">가계의 금융 선택을 연구하고 가르치며, 정책 현장에서 평가해 온 경험을 세 권의 책으로 엮고 있습니다.</p>
+<nav className="kw-sample-shortcuts" aria-label="공개 견본 바로 읽기">
+<p className="kw-sample-shortcuts-label">공개 견본 바로 읽기</p>
+<div className="kw-sample-shortcuts-links">
+<a href="/files/books/household-finance-sample-final-20261202-v2.pdf" type="application/pdf" aria-label="가계금융론 공개 견본 PDF 5쪽 바로 읽기">가계금융론 견본 (PDF · 5쪽)</a>
+<a href="/files/books/policy-evaluation-sample-final-20261202-v2.pdf" type="application/pdf" aria-label="정책 성과평가의 실제 공개 견본 PDF 4쪽 바로 읽기">정책 성과평가 견본 (PDF · 4쪽)</a>
+</div>
+</nav>
 <div className="kw-books-grid">
 <article className="kw-book">
 <p className="kw-book-meta"><span>경제 교양서</span><span className="kw-book-state">집필 중</span></p>
