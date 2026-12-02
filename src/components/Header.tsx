@@ -38,8 +38,9 @@ export default function Header() {
         <nav className="hidden md:flex items-center gap-8" aria-label="주 메뉴">
           {NAV.map((item) => {
             const active = isActive(item.href);
+            const NavLink = item.href.includes("#") ? "a" : Link;
             return (
-              <Link
+              <NavLink
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
@@ -50,7 +51,7 @@ export default function Header() {
                 }`}
               >
                 {item.label}
-              </Link>
+              </NavLink>
             );
           })}
         </nav>
@@ -82,9 +83,10 @@ export default function Header() {
           <ul className="container-kwy py-2 ruled">
             {NAV.map((item) => {
               const active = isActive(item.href);
+              const NavLink = item.href.includes("#") ? "a" : Link;
               return (
                 <li key={item.href}>
-                  <Link
+                  <NavLink
                     href={item.href}
                     onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
@@ -94,7 +96,7 @@ export default function Header() {
                   >
                     {item.label}
                     {active && <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />}
-                  </Link>
+                  </NavLink>
                 </li>
               );
             })}
