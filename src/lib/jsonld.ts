@@ -118,7 +118,7 @@ export function personSchema() {
       })),
       // 이력서(career)에 시작 시점이 없는 활동은 공개 근거 URL 과 함께 넣는다.
       ...policyActivities
-        .filter((a) => a.org === "금융감독원")
+        .filter((a) => a.org === "금융감독원" && !current.some((c) => c.org === a.org))
         .map((a) => ({
           "@type": "OrganizationRole",
           roleName: a.role,

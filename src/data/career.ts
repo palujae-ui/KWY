@@ -3,6 +3,8 @@
  * 출처: 유경원 교수 최신 이력서(2026.07). 학부 공식 페이지의 낡은 항목을 대체·보강.
  */
 
+import cv from "./cv.json";
+
 export type Education = {
   degree: "박사" | "석사" | "학사";
   field: string;
@@ -30,7 +32,7 @@ export type CareerItem = {
  * 표시 순서: 근무경력(최신순) → 사회봉사·위원(현직 최신순 → 과거).
  * primary=true 는 상근 재직 기관.
  */
-export const career: CareerItem[] = [
+const legacyCareer: CareerItem[] = [
   // ── 근무경력 ──
   { role: "경제금융학부 교수", org: "상명대학교", from: "2010.09", to: null, primary: true },
   { role: "입학처장 · 교무처장", org: "상명대학교", from: "2016.03", to: "2019.01", primary: true },
@@ -58,6 +60,15 @@ export const career: CareerItem[] = [
   { role: "학술연구용역 심의위원", org: "한국자산관리공사", from: "2015.03", to: "2017.02" },
   { role: "「보험금융연구」 편집위원장", org: "보험연구원", from: "2009.09", to: "2011.11" },
 ];
+
+/** 저자가 확인한 최신 CV를 약력·CV·구조화 데이터에서 함께 사용한다. */
+export const career: CareerItem[] = cv.career;
+
+export function mergeCvCareer(rows: CareerItem[]): CareerItem[] {
+  const key = (c: CareerItem) => `${c.org.replace(/[^가-힣a-zA-Z]/g, "")}:${c.from}`;
+  const known = new Set([...career, ...legacyCareer].map(key));
+  return [...career, ...rows.filter((r) => !known.has(key(r)))];
+}
 
 /** 상근 재직 궤적 — 홈/약력 상단 요약용 */
 export const trajectory = [
