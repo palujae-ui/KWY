@@ -91,9 +91,13 @@ ${media
   )
   .join("\n")}
 
-## 연구 분야 (논문 분류)
+## 연구 분야 (세 연구축)
 
 ${profile.researchAreas.map((a) => `- ${a.title}: ${a.desc}`).join("\n")}
+
+## 향후 연구 방향
+
+${profile.futureResearch}
 
 ## 최근 논문·보고서 (최신 10건)
 

@@ -18,111 +18,140 @@ export type SelectedWork = {
 
 export type SelectedTheme = {
   title: string;
+  titleEn: string;
   lede: string;
   works: SelectedWork[];
 };
 
 export const selectedThemes: SelectedTheme[] = [
   {
-    title: "가계의 소비·저축과 자산 형성",
-    lede: "소득 위험에 대비하는 가계의 저축에서 출발해, 부채와 자산분배로 연구를 넓혔습니다.",
-    works: [
+    "title": "가계금융",
+    "titleEn": "Household Finance",
+    "lede": "가계부채·저축·자산 형성을 중심으로, 소득의 불확실성과 생애주기 변화가 가계의 금융 선택에 미치는 영향을 연구합니다.",
+    "works": [
       {
-        title: "Precautionary Behavior, Migrant Networks, and Household Consumption Decisions: An Empirical Analysis Using Household Panel Data from Rural China",
-        titleLang: "en",
-        year: "2007",
-        desc: "중국 농촌 가계가 소득 위험에 대비하는 방식을 분석한 ReStat 공동연구.",
-        links: [{ label: "저널·DOI", url: "https://doi.org/10.1162/rest.89.3.534" }],
-      },
-      {
-        title: "가계부채와 자산분배",
-        year: "2017",
-        desc: "가계 부채와 자산분배의 관계를 살핀 연구.",
-        links: [
+        "title": "Precautionary Behavior, Migrant Networks, and Household Consumption Decisions: An Empirical Analysis Using Household Panel Data from Rural China",
+        "year": "2007",
+        "desc": "중국 농촌 가계가 소득 위험에 대비하는 방식을 분석한 ReStat 공동연구.",
+        "links": [
           {
-            label: "KCI 서지",
-            url: "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002273352",
-          },
+            "label": "저널·DOI",
+            "url": "https://doi.org/10.1162/rest.89.3.534"
+          }
         ],
+        "titleLang": "en"
       },
       {
-        title: "잠비아 등 아프리카 5개국 농촌 가계의 위험 대응",
-        year: "2004",
-        desc: "성인 사망 이후 가계의 대응을 비교한 MSU 워킹페이퍼 82호.",
-        links: [{ label: "공개 PDF", url: "https://ageconsearch.umn.edu/record/54571/files/IDWP82.pdf" }],
-        related: true,
+        "title": "가계부채와 자산분배",
+        "year": "2017",
+        "desc": "가계의 부채 보유와 자산분배의 관계를 살핀 연구.",
+        "links": [
+          {
+            "label": "KCI 서지",
+            "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002273352"
+          }
+        ]
       },
-    ],
+      {
+        "title": "중·고령자가구의 은퇴 전후 자산보유 행태 분석",
+        "year": "2020",
+        "desc": "생애주기의 변화와 가계의 자산 보유를 연결한 연구.",
+        "links": [
+          {
+            "label": "저널·DOI",
+            "url": "https://doi.org/10.15790/cope.2020.16.4.001"
+          }
+        ],
+        "related": true
+      }
+    ]
   },
   {
-    title: "고령화와 금융제도의 영향",
-    lede: "고령화가 가계에 미치는 영향과 대출 규제가 금융안정·소득분배에 가져온 변화를 분석했습니다.",
-    works: [
+    "title": "포용금융·개발금융",
+    "titleEn": "Financial Inclusion & Development Finance",
+    "lede": "금융 이용의 장벽과 소외의 원인을 살피고, 공적개발원조와 민간투자가 개발도상국의 성장에 어떤 역할을 하는지 분석합니다.",
+    "works": [
       {
-        title: "한·일 인구 고령화와 가계경제",
-        year: "2018",
-        desc: "고령화가 가계에 미치는 영향을 한국과 일본에서 비교.",
-        links: [{ label: "국회도서관 서지", url: "https://dl.nanet.go.kr/detail/MONO1201848403" }],
-      },
-      {
-        title: "가계부채 규제와 금융안정·소득분배",
-        year: "2024",
-        desc: "가계대출 규제의 금융안정 및 분배 효과를 분석.",
-        links: [
+        "title": "핀테크와 디지털 금융포용",
+        "year": "2020",
+        "desc": "서은숙·유경원 공저, KIEP APEC Study Series 20-03. 디지털 금융을 통한 금융포용을 논의.",
+        "links": [
           {
-            label: "KCI 서지",
-            url: "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003156860",
+            "label": "KIEP 발간 페이지",
+            "url": "https://www.kiep.go.kr/gallery.es?act=view&bid=0001&list_no=9340&mid=a20205050000"
           },
-        ],
+          {
+            "label": "공개 PDF",
+            "url": "https://www.kiep.go.kr/galleryDownload.es?bid=0001&list_no=9340&seq=1"
+          }
+        ]
       },
-    ],
+      {
+        "title": "공적개발원조(ODA)와 해외직접투자(FDI)가 개도국 경제성장에 미치는 영향에 대한 실증연구",
+        "year": "2022",
+        "desc": "정성수·유경원 공동연구. 원조와 민간투자의 역할을 제도적 여건과 함께 분석.",
+        "links": [
+          {
+            "label": "KCI 서지",
+            "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002924216"
+          }
+        ]
+      },
+      {
+        "title": "디지털 금융 확산의 영향과 디지털 금융소외 원인 분석",
+        "year": "2024",
+        "desc": "디지털 금융 이용의 격차와 금융소외의 원인을 분석.",
+        "links": [
+          {
+            "label": "저널·DOI",
+            "url": "https://doi.org/10.15790/cope.2024.20.3.001"
+          }
+        ],
+        "related": true
+      }
+    ]
   },
   {
-    title: "포용금융과 금융 접근",
-    lede: "보험과 디지털 금융의 이용 장벽, 채무조정 이후의 상환 행태와 재기를 연구했습니다.",
-    works: [
+    "title": "정책평가",
+    "titleEn": "Policy Evaluation",
+    "lede": "금융정책과 지원사업을 중심으로 성과지표와 비교 대상을 설계하고, 관찰된 변화가 정책의 효과를 얼마나 뒷받침하는지 검토합니다.",
+    "works": [
       {
-        title: "저소득층 보험 접근과 소액보험",
-        year: "2010",
-        desc: "저소득층의 보험 이용을 넓히기 위한 소액보험 정책 제안.",
-        links: [
+        "title": "가계부채 규제가 금융 안정성과 소득분배에 미치는 영향",
+        "year": "2024",
+        "desc": "가계대출 규제가 금융안정과 소득분배에 미치는 영향을 분석.",
+        "links": [
           {
-            label: "보험연구원 발표·원문",
-            url: "https://www.kiri.or.kr/community/materialView.do?bid=587&tpcd=P01",
-          },
+            "label": "KCI 서지",
+            "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003156860"
+          }
+        ]
+      },
+      {
+        "title": "자산매입 후 임대(SLB) 프로그램의 중소기업 지원 효과 분석: 지원 규모의 차이를 중심으로",
+        "year": "2025",
+        "desc": "지원 규모와 기업 성과의 관계를 비교하고, 정책효과 해석의 한계를 검토.",
+        "links": [
+          {
+            "label": "KCI 서지",
+            "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003296965"
+          }
+        ]
+      },
+      {
+        "title": "공적 채무조정제도가 과중 채무 자영업 소비자의 재무적 재기와 연체 행태에 미치는 영향",
+        "year": "2026",
+        "desc": "공적 채무조정 이후 재무적 재기와 연체 행태를 분석.",
+        "links": [
+          {
+            "label": "학술 자료 기록",
+            "url": "https://k-knowledge.kr/srch/read.jsp?id=291689774"
+          }
         ],
-      },
-      {
-        title: "핀테크와 디지털 금융포용",
-        year: "2020",
-        desc: "서은숙·유경원 공저, KIEP APEC Study Series 20-03.",
-        links: [
-          {
-            label: "KIEP 발간 페이지",
-            url: "https://www.kiep.go.kr/gallery.es?act=view&b_list=10&bid=0001&keyField=&keyWord=&list_no=9340&mid=a20205050000&nPage=36&orderby=&tag=&vlist_no_npage=0",
-          },
-          {
-            label: "공개 PDF",
-            url: "https://www.kiep.go.kr/galleryDownload.es?bid=0001&list_no=9340&seq=1",
-          },
-        ],
-      },
-      {
-        title: "국내 디지털 금융소외",
-        year: "2024",
-        desc: "디지털 금융을 이용하기 어려운 요인을 분석한 관련 연구.",
-        links: [{ label: "저널·DOI", url: "https://doi.org/10.15790/cope.2024.20.3.001" }],
-        related: true,
-      },
-      {
-        title: "채무조정과 자영업자 재기",
-        year: "2026",
-        desc: "공적 채무조정 이후 재무적 재기와 연체 행태를 분석.",
-        links: [{ label: "학술 자료 기록", url: "https://k-knowledge.kr/srch/read.jsp?id=291689774" }],
-        related: true,
-      },
-    ],
-  },
+        "related": true
+      }
+    ]
+  }
 ];
 
 /**

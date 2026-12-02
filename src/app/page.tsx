@@ -59,7 +59,7 @@ export default async function Home() {
           <div className="order-2 md:order-1">
             <p className="kicker">{profile.affiliation} {profile.title}</p>
 
-            <h1 className="mt-5 md:mt-6 text-[2.15rem] sm:text-5xl lg:text-[3.6rem] leading-[1.2] tracking-[-0.03em]">
+            <h1 className="mt-5 md:mt-6 text-[2rem] sm:text-[2.5rem] lg:text-[2.8rem] leading-[1.3] text-balance break-keep tracking-[-0.03em]">
               <span className="block">
                 {t1}
                 <em className="not-italic text-blue-600">{tAccent}</em>
@@ -146,7 +146,7 @@ export default async function Home() {
           <SectionTitle
             kicker="Selected Research"
             title="대표 연구"
-            desc="가계의 일상적인 금융 선택에서 출발해, 인구와 제도의 변화가 가계에 미치는 영향과 금융에서 소외된 사람들의 재기까지 살펴봤습니다."
+            desc="가계금융을 중심으로 금융 접근과 개발재원의 역할, 금융정책과 지원사업의 성과를 연구합니다."
           />
 
           <div className="grid gap-12 md:gap-10 md:grid-cols-3">
@@ -156,7 +156,8 @@ export default async function Home() {
                   0{ti + 1}
                 </p>
                 <h3 className="mt-2 text-[1.3rem] leading-snug">{theme.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">{theme.lede}</p>
+                <p lang="en" className="mt-1 text-sm leading-relaxed text-slate-500">{theme.titleEn}</p>
+                <p className="mt-3 text-base leading-relaxed text-slate-600">{theme.lede}</p>
 
                 <ul className="mt-6 ruled border-t border-slate-200">
                   {theme.works.map((w) => (
@@ -320,6 +321,11 @@ export default async function Home() {
               {profile.intro.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
+            </div>
+
+            <div className="mt-8 border-l-2 border-slate-300 pl-5">
+              <h3 className="text-base font-semibold text-slate-900">향후 연구 방향</h3>
+              <p className="mt-2 text-base leading-relaxed text-slate-600">{staticProfile.futureResearch}</p>
             </div>
 
             <ol className="mt-12 grid grid-cols-2 lg:grid-cols-4 border-t border-slate-900">

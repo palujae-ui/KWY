@@ -57,7 +57,7 @@ export function personSchema() {
     familyName: "유",
     jobTitle: profile.title,
     // 첫 문장 = 사이트 전체의 정체성 문장(홈 h1과 동일). 답변엔진이 "누구인가"에 그대로 쓴다.
-    description: `${profile.nameKo}은 가계금융과 포용금융을 연구하는 경제학자로, ${profile.affiliation} ${profile.title}입니다. ${profile.heroLede}`,
+    description: `${profile.nameKo}은 ${profile.tagline}로, ${profile.affiliation} ${profile.title}입니다. ${profile.heroLede}`,
     disambiguatingDescription: `${profile.affiliation} ${profile.title}(경제학 박사, Michigan State University). 한국개발연구원·한국은행·보험연구원 출신.`,
     url: `${SITE_URL}/`,
     mainEntityOfPage: `${SITE_URL}/profile/`,
@@ -99,6 +99,8 @@ export function personSchema() {
         "디지털 금융소외",
         "Household Finance",
         "Financial Inclusion",
+        "Development Finance",
+        "Policy Evaluation",
       ])
     ),
     knowsLanguage: ["ko", "en"],
@@ -338,7 +340,7 @@ export function homeSchema() {
     "@type": "ProfilePage",
     "@id": `${SITE_URL}/#page`,
     url: `${SITE_URL}/`,
-    name: `${profile.nameKo} — 가계금융과 포용금융을 연구하는 경제학자`,
+    name: `${profile.nameKo} — ${profile.tagline}`,
     description: profile.heroLede,
     inLanguage: "ko-KR",
     isPartOf: { "@id": SITE_ID },
