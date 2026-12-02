@@ -11,6 +11,7 @@ import {
 import {
   publications as fallbackPubs,
   featuredIds,
+  mergeCvPublications,
   type Publication,
   type PubType,
   type Topic,
@@ -18,6 +19,7 @@ import {
 import {
   education as fallbackEducation,
   career as fallbackCareer,
+  mergeCvCareer,
   type Education,
   type CareerItem,
 } from "@/data/career";
@@ -90,7 +92,7 @@ export async function getPublications(): Promise<Publication[]> {
     if (error || !data || data.length === 0) {
       return fallbackPubs.map((p) => ({ ...p, featured: featuredIds.includes(p.id) }));
     }
-    return data.map((r) => ({
+    return mergeCvPublications(data.map((r) => ({
       id: r.id as number,
       title: r.title,
       venue: r.venue,
@@ -99,7 +101,7 @@ export async function getPublications(): Promise<Publication[]> {
       topics: (Array.isArray(r.topics) ? r.topics : []) as Topic[],
       award: r.award ?? undefined,
       featured: !!r.featured,
-    }));
+    })));
   } catch {
     return fallbackPubs.map((p) => ({ ...p, featured: featuredIds.includes(p.id) }));
   }
@@ -162,13 +164,13 @@ export async function getCareer(): Promise<CareerItem[]> {
       .select("role, org, from_period, to_period, is_primary")
       .order("sort_order", { ascending: true });
     if (error || !data || data.length === 0) return fallbackCareer;
-    return data.map((r) => ({
+    return mergeCvCareer(data.map((r) => ({
       role: r.role,
       org: r.org,
       from: r.from_period,
       to: r.to_period,
       primary: !!r.is_primary,
-    }));
+    })));
   } catch {
     return fallbackCareer;
   }
