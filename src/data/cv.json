@@ -1,5 +1,5 @@
 {
-  "updated": "2026.12.02",
+  "updated": "2026.12.03",
   "name": "유경원",
   "nameEn": "Kyeongwon Yoo",
   "affiliation": "상명대학교 경영경제대학 경제금융학부 교수",
@@ -77,9 +77,9 @@
     {
       "org": "한국금융연구원",
       "role": "상생금융지수 지표설계·체감도 조사 연구 자문",
-      "to": "2026",
+      "to": "2026.12",
       "primary": false,
-      "from": "2026"
+      "from": "2026.03"
     },
     {
       "org": "금융위원회",
@@ -1123,11 +1123,11 @@
       "title": "Empirical Analysis of Precautionary Portfolio Allocation: Evidence for Korea",
       "detail": "Economic Papers, 8(1), The Bank of Korea, 2005.08",
       "ym": "200508",
-      "type": "해외저널",
+      "type": "국내저널",
       "topics": [
         "가계저축·자산"
       ],
-      "venue": "Economic Papers"
+      "venue": "Economic Papers (Bank of Korea)"
     },
     {
       "id": 45,
@@ -1269,7 +1269,7 @@
   ],
   "projects": [
     {
-      "year": "2026",
+      "year": "2026.03 - 2026.12",
       "org": "한국금융연구원",
       "title": "상생금융지수 지표설계·체감도 조사",
       "role": "연구 자문"

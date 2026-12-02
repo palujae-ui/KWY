@@ -36,7 +36,7 @@ export const policyActivities: PolicyActivity[] = [
   },
   {
     title: "상생금융지수 지표설계·체감도 조사 자문",
-    role: "연구 자문 (2026)",
+    role: "연구 자문 (2026.03–2026.12)",
     org: "한국금융연구원",
     date: "2026",
     summary:
@@ -99,7 +99,7 @@ export const policyActivities: PolicyActivity[] = [
       "새출발기금은 코로나19 피해 소상공인·자영업자의 채무를 조정하는 정부 채무조정 프로그램입니다. 유경원 교수는 심사위원회 위원장을 맡아 채무조정 심사 기준과 운영을 총괄하고 있습니다.",
       "개인파산·채무조정의 결정요인(2006, 2015)과 서민금융 효율성(2016)에 대한 그의 실증연구가 실제 채무조정 정책의 심사 현장으로 이어진 사례입니다.",
     ],
-    sources: [{ label: "유경원 교수 이력서 (2026.07)" }],
+    sources: [{ label: "유경원 교수 CV", url: "/cv/#cv-policy" }],
   },
 ];
 
