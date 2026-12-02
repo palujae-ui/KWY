@@ -10,8 +10,14 @@ export default function BooksInProgress() {
 <nav className="kw-sample-shortcuts" aria-label="공개 견본 바로 읽기">
 <p className="kw-sample-shortcuts-label">공개 견본 바로 읽기</p>
 <div className="kw-sample-shortcuts-links">
-<a href="/files/books/household-finance-sample-final-20261202-v2.pdf" type="application/pdf" aria-label="가계금융론 공개 견본 PDF 5쪽 바로 읽기">가계금융론 견본 (PDF · 5쪽)</a>
-<a href="/files/books/policy-evaluation-sample-final-20261202-v2.pdf" type="application/pdf" aria-label="정책 성과평가의 실제 공개 견본 PDF 4쪽 바로 읽기">정책 성과평가 견본 (PDF · 4쪽)</a>
+<div className="kw-sample-shortcut">
+<a href="/files/books/household-finance-sample-final-20261202-v2.pdf" type="application/pdf" aria-label="가계금융론 공개 견본 PDF 5쪽 바로 읽기" aria-describedby="household-sample-summary">가계금융론 견본 (PDF · 5쪽)</a>
+<p id="household-sample-summary" className="kw-shortcut-desc">생활 사례로 배우는 소비·저축 — 계산과 연습문제</p>
+</div>
+<div className="kw-sample-shortcut">
+<a href="/files/books/policy-evaluation-sample-final-20261202-v2.pdf" type="application/pdf" aria-label="정책 성과평가의 실제 공개 견본 PDF 4쪽 바로 읽기" aria-describedby="policy-sample-summary">정책 성과평가 견본 (PDF · 4쪽)</a>
+<p id="policy-sample-summary" className="kw-shortcut-desc">지원 이후의 변화를 어떻게 판단할까 — 비교집단과 성과지표</p>
+</div>
 </div>
 </nav>
 <div className="kw-books-grid">

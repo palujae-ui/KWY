@@ -4,7 +4,9 @@
 #books-in-progress .kw-books-intro { max-width: 48em; margin: 16px 0 24px; color: var(--color-slate-600); }
 #books-in-progress .kw-sample-shortcuts { margin-bottom: 32px; }
 #books-in-progress .kw-sample-shortcuts-label { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--color-slate-600); }
-#books-in-progress .kw-sample-shortcuts-links { display: flex; flex-wrap: wrap; gap: 12px; }
+#books-in-progress .kw-sample-shortcuts-links { display: flex; flex-wrap: wrap; gap: 24px; }
+#books-in-progress .kw-sample-shortcut { flex: 1; min-width: 0; }
+#books-in-progress .kw-shortcut-desc { margin-top: 8px; max-width: 32em; font-size: 14px; line-height: 1.65; color: var(--color-slate-600); }
 #books-in-progress .kw-books-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 #books-in-progress .kw-book { min-width: 0; background: var(--color-surface); border: 1px solid var(--color-border); border-top: 2px solid var(--color-accent); border-radius: 3px; padding: 24px; display: flex; flex-direction: column; }
 #books-in-progress .kw-book-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--color-muted); margin: 0 0 18px; }
@@ -46,6 +48,7 @@
 #policy-activity-photo .kw-photo-copy { font-size: 16px; }
 @media (max-width: 900px) {
   #books-in-progress .kw-sample-shortcuts-links { flex-direction: column; align-items: stretch; }
+  #books-in-progress .kw-sample-shortcut a { width: 100%; }
   #books-in-progress .kw-books-grid { grid-template-columns: 1fr; }
   #books-in-progress .kw-book { padding: 24px; }
   #policy-activity-photo { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; padding-top: 32px; }
