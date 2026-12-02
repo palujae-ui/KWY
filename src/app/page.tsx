@@ -72,6 +72,14 @@ export default async function Home() {
               {staticProfile.heroLede}
             </p>
 
+            <Link
+              href="#books-in-progress"
+              className="link mt-4 inline-flex min-h-11 items-center gap-2 text-base font-semibold"
+            >
+              집필 중인 책·공개 견본 보기
+              <Arrow />
+            </Link>
+
             <div className="mt-8 flex items-baseline gap-3 flex-wrap">
               <span className="font-serif text-xl font-semibold text-slate-900">{profile.nameKo}</span>
               <span className="text-[0.8rem] font-medium tracking-[0.16em] uppercase text-slate-500">
@@ -277,7 +285,7 @@ export default async function Home() {
       {seoul && (
         <section className="section-y border-b border-slate-200">
           <div className="container-kwy grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-16">
-            <SectionTitle kicker="In the Media" title="정책·기고" />
+            <SectionTitle kicker="In the Media" title="언론에서 다룬 연구" />
             <article>
               <p className="text-xs font-semibold tracking-wide text-slate-500">
                 {seoul.outlet}
