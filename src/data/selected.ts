@@ -8,6 +8,7 @@ export type SelectedLink = { label: string; url: string };
 
 export type SelectedWork = {
   title: string;
+  titleLang?: "en";
   year: string;
   desc: string;
   links: SelectedLink[];
@@ -27,7 +28,8 @@ export const selectedThemes: SelectedTheme[] = [
     lede: "소득 위험에 대비하는 가계의 저축에서 출발해, 부채와 자산분배로 연구를 넓혔습니다.",
     works: [
       {
-        title: "가계 소비와 예비적 저축",
+        title: "Precautionary Behavior, Migrant Networks, and Household Consumption Decisions: An Empirical Analysis Using Household Panel Data from Rural China",
+        titleLang: "en",
         year: "2007",
         desc: "중국 농촌 가계가 소득 위험에 대비하는 방식을 분석한 ReStat 공동연구.",
         links: [{ label: "저널·DOI", url: "https://doi.org/10.1162/rest.89.3.534" }],

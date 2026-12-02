@@ -55,11 +55,11 @@ export default async function Home() {
     <>
       {/* ---------- Hero ---------- */}
       <section className="border-b border-slate-200">
-        <div className="container-kwy grid gap-10 pt-14 pb-16 md:pt-24 md:pb-24 md:grid-cols-[minmax(0,1fr)_300px] lg:grid-cols-[minmax(0,1fr)_340px] md:items-center md:gap-16 lg:gap-24">
+        <div className="container-kwy grid gap-6 pt-8 pb-12 md:pt-24 md:pb-24 md:grid-cols-[minmax(0,1fr)_300px] lg:grid-cols-[minmax(0,1fr)_340px] md:items-center md:gap-16 lg:gap-24">
           <div className="order-2 md:order-1">
             <p className="kicker">{profile.affiliation} {profile.title}</p>
 
-            <h1 className="mt-6 text-[2.15rem] sm:text-5xl lg:text-[3.6rem] leading-[1.2] tracking-[-0.03em]">
+            <h1 className="mt-5 md:mt-6 text-[2.15rem] sm:text-5xl lg:text-[3.6rem] leading-[1.2] tracking-[-0.03em]">
               <span className="block">
                 {t1}
                 <em className="not-italic text-blue-600">{tAccent}</em>
@@ -68,7 +68,7 @@ export default async function Home() {
               <span className="block">{t3}</span>
             </h1>
 
-            <p className="mt-7 text-[1.06rem] md:text-lg leading-[1.85] text-slate-600 max-w-[36em]">
+            <p className="mt-5 md:mt-7 text-[1.06rem] md:text-lg leading-[1.85] text-slate-600 max-w-[36em]">
               {staticProfile.heroLede}
             </p>
 
@@ -104,7 +104,7 @@ export default async function Home() {
             </div>
           </div>
 
-          <figure className="order-1 md:order-2 w-[156px] sm:w-[200px] md:w-full">
+          <figure className="order-1 md:order-2 w-[120px] sm:w-[160px] md:w-full">
             <div className="relative">
               <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 border border-slate-300" />
               <Portrait
@@ -173,7 +173,7 @@ export default async function Home() {
                             : "font-serif text-[1.03rem] font-semibold text-slate-900 leading-snug"
                         }
                       >
-                        {w.title} <span className="num font-sans text-xs font-medium text-slate-500">({w.year})</span>
+                        <span lang={w.titleLang}>{w.title}</span> <span className="num font-sans text-xs font-medium text-slate-500">({w.year})</span>
                       </p>
                       <p className="mt-1.5 text-[0.84rem] leading-relaxed text-slate-500">{w.desc}</p>
                       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
