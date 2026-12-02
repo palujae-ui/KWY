@@ -232,6 +232,33 @@
   ],
   "publications": [
     {
+      "id": 100002,
+      "title": "공적 채무조정제도가 과중 채무 자영업 소비자의 재무적 재기와 연체 행태에 미치는 영향",
+      "detail": "유경원·서인주 (2026). 소비자학연구, 37(4), 21–40.",
+      "ym": "202608",
+      "type": "국내저널",
+      "topics": [
+        "서민금융·신용"
+      ],
+      "venue": "소비자학연구",
+      "doi": "",
+      "award": ""
+    },
+    {
+      "id": 56,
+      "title": "중소기업 정책금융의 연체 및 졸업 결정요인 분석: KAMCO 자산매입 후 임대(S&LB) 프로그램을 중심으로",
+      "detail": "유경원 (2026). 예산정책연구, 15(2), 115–149.",
+      "ym": "202606",
+      "type": "국내저널",
+      "topics": [
+        "서민금융·신용",
+        "산업·기타"
+      ],
+      "venue": "예산정책연구",
+      "doi": "",
+      "award": ""
+    },
+    {
       "id": 100001,
       "title": "자산불평등과 가계부채의 상호작용: 자산-부채 경로와 제도적 효과를 중심으로",
       "detail": "금융안정연구, 제27권 제2호. 정지수·유경원 공저, 유경원 교신저자. 2026.11.17 게재 확정, 2026.12.31 발간 예정",
@@ -241,100 +268,91 @@
         "가계부채",
         "소득분배"
       ],
-      "venue": "금융안정연구"
-    },
-    {
-      "id": 100002,
-      "title": "공적 채무조정제도가 과중 채무 자영업 소비자의 재무적 재기와 연체 행태에 미치는 영향",
-      "detail": "소비자학연구, 2026.08. 서인주 공저",
-      "ym": "202608",
-      "type": "국내저널",
-      "topics": [
-        "서민금융·신용"
-      ],
-      "venue": "소비자학연구"
-    },
-    {
-      "id": 56,
-      "title": "중소기업 정책금융의 연체 및 졸업 결정요인 분석",
-      "detail": "예산정책연구, 2026.06",
-      "ym": "202606",
-      "type": "국내저널",
-      "topics": [
-        "서민금융·신용",
-        "산업·기타"
-      ],
-      "venue": "예산정책연구"
+      "venue": "금융안정연구",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 57,
-      "title": "자산매입 후 임대 프로그램과 중소기업 성과지표의 연관성 분석: 지원규모의 역할을 중심으로",
-      "detail": "중소기업금융연구, 2025.12",
+      "title": "자산매입 후 임대(SLB) 프로그램의 중소기업 지원 효과 분석: 지원 규모의 차이를 중심으로",
+      "detail": "유경원 (2025). 중소기업금융연구, 45(4), 59–95.",
       "ym": "202512",
       "type": "국내저널",
       "topics": [
         "서민금융·신용",
         "산업·기타"
       ],
-      "venue": "중소기업금융연구"
+      "venue": "중소기업금융연구",
+      "doi": "10.33219/jsmef.2025.45.4.004",
+      "award": ""
     },
     {
       "id": 58,
-      "title": "가계부채 규제가 금융안정성과 소득분배에 미치는 영향",
-      "detail": "소비자학연구, 2024.12. 서인주 공저. 한국소비자학회 우수논문상",
+      "title": "가계부채 규제가 금융 안정성과 소득분배에 미치는 영향",
+      "detail": "유경원·서인주 (2024). 소비자학연구, 35(6), 141–158.",
       "ym": "202412",
       "type": "국내저널",
       "topics": [
         "가계부채",
         "소득분배"
       ],
-      "venue": "소비자학연구"
+      "venue": "소비자학연구",
+      "doi": "10.35736/JCS.35.6.7",
+      "award": "한국소비자학회 우수논문상 (2025)"
     },
     {
       "id": 59,
-      "title": "민간신용과 소득분배 관계에 관한 실증연구: 가계부채와 소득 불평등 관계를 중심으로",
-      "detail": "미래성장연구, 2024.12",
+      "title": "민간신용과 소득분배 관계에 대한 실증연구: 가계부채와 소득 불평등 관계를 중심으로",
+      "detail": "유경원 (2024). 미래성장연구, 10(2), 49–72.",
       "ym": "202412",
       "type": "국내저널",
       "topics": [
         "가계부채",
         "소득분배"
       ],
-      "venue": "미래성장연구"
+      "venue": "미래성장연구",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 60,
-      "title": "디지털 금융확산의 영향과 디지털 금융소외 원인 분석",
-      "detail": "소비자정책교육연구, 2024.09. 정지수 외 공저. 소비자정책교육학회 최우수논문상",
+      "title": "디지털 금융 확산의 영향과 디지털 금융소외 원인 분석",
+      "detail": "유경원·정지수·서인주 (2024). 소비자정책교육연구, 20(3), 1–25.",
       "ym": "202409",
       "type": "국내저널",
       "topics": [
         "서민금융·신용"
       ],
-      "venue": "소비자정책교육연구"
+      "venue": "소비자정책교육연구",
+      "doi": "",
+      "award": "한국소비자정책교육학회 최우수논문상 (2025)"
     },
     {
       "id": 61,
       "title": "가계부채 관련 규제가 은행 대출행태에 미치는 영향 분석",
-      "detail": "보험금융연구, 2024.08",
+      "detail": "유경원 (2024). 보험금융연구, 35(3), 105–140.",
       "ym": "202408",
       "type": "국내저널",
       "topics": [
         "가계부채",
         "통화·금융정책"
       ],
-      "venue": "보험금융연구"
+      "venue": "보험금융연구",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 62,
       "title": "위험회피도와 금리민감도가 금융소비자의 의사결정에 미치는 영향",
-      "detail": "Financial Planning Review, 2024.02. 서인주 외 공저. 한국FP학회 우수논문상",
+      "detail": "유경원·서인주·정지수 (2024). Financial Planning Review, 17(1), 103–128.",
       "ym": "202402",
       "type": "국내저널",
       "topics": [
         "가계저축·자산"
       ],
-      "venue": "Financial Planning Review"
+      "venue": "Financial Planning Review",
+      "doi": "10.36029/FPR.2024.02.17.1.103",
+      "award": "한국FP학회 우수논문상 (2024)"
     },
     {
       "id": 63,
@@ -345,40 +363,48 @@
       "topics": [
         "소득분배"
       ],
-      "venue": "한국의 사회동향 2023 (통계개발원)"
+      "venue": "한국의 사회동향 2023 (통계개발원)",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 64,
       "title": "공적개발원조(ODA)와 해외직접투자(FDI)가 개도국 경제성장에 미치는 영향에 대한 실증연구",
-      "detail": "국제개발협력연구, 2022.12. 정성수 공저",
+      "detail": "정성수·유경원 (2022). 국제개발협력연구, 14(4), 79–99.",
       "ym": "202212",
       "type": "국내저널",
       "topics": [
         "산업·기타"
       ],
-      "venue": "국제개발협력연구"
+      "venue": "국제개발협력연구",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 65,
-      "title": "은행 지점망 축소의 영향과 금융소외 발생원인에 관한 실증연구",
-      "detail": "소비자정책교육연구, 2022.12. 서인주 공저. 소비자정책교육학회 우수논문상",
+      "title": "은행 지점망 축소의 영향과 금융소외 발생 원인에 관한 실증연구",
+      "detail": "유경원 (2022). 소비자정책교육연구, 18(4), 1–16.",
       "ym": "202212",
       "type": "국내저널",
       "topics": [
         "서민금융·신용"
       ],
-      "venue": "소비자정책교육연구"
+      "venue": "소비자정책교육연구",
+      "doi": "",
+      "award": "한국소비자정책교육학회 우수논문상 (2023)"
     },
     {
       "id": 66,
       "title": "인터넷 검색자료를 이용한 가계대출 수요의 분석",
-      "detail": "소비자정책교육연구, 2022.03",
+      "detail": "유경원 (2022). 소비자정책교육연구, 18(1), 47–67.",
       "ym": "202203",
       "type": "국내저널",
       "topics": [
         "가계부채"
       ],
-      "venue": "소비자정책교육연구"
+      "venue": "소비자정책교육연구",
+      "doi": "10.15790/cope.2022.18.1.047",
+      "award": ""
     },
     {
       "id": 67,
@@ -389,40 +415,61 @@
       "topics": [
         "소득분배"
       ],
-      "venue": "한국의 사회동향 2021 (통계개발원)"
+      "venue": "한국의 사회동향 2021 (통계개발원)",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 68,
       "title": "포털 검색어 자료를 이용한 개인파산 판단지표의 개발",
-      "detail": "소비자정책교육연구, 2021.09",
+      "detail": "유경원 (2021). 소비자정책교육연구, 17(3), 83–100.",
       "ym": "202109",
       "type": "국내저널",
       "topics": [
         "서민금융·신용"
       ],
-      "venue": "소비자정책교육연구"
+      "venue": "소비자정책교육연구",
+      "doi": "10.15790/cope.2021.17.3.083",
+      "award": ""
     },
     {
       "id": 69,
       "title": "부채의 유입과 유출을 이용한 가계부채 변화요인과 영향 연구: 차주별 신용패널 데이터를 중심으로",
-      "detail": "보험금융연구, 2021.05. 황진태 외 공저",
+      "detail": "유경원·이상호·황진태 (2021). 보험금융연구, 32(2), 131–168.",
       "ym": "202105",
       "type": "국내저널",
       "topics": [
         "가계부채"
       ],
-      "venue": "보험금융연구"
+      "venue": "보험금융연구",
+      "doi": "10.23842/jif.2021.32.2.005",
+      "award": ""
+    },
+    {
+      "id": 75,
+      "title": "The Utility of Information Security Training and Education on Cybersecurity Incidents: An Empirical Evidence",
+      "detail": "Kweon, Eunkyung, Hansol Lee, Sangmi Chai, and Kyeongwon Yoo (2021). Information Systems Frontiers, 23(2), 361–373. 온라인 선게재: 2019.12.11.",
+      "ym": "202104",
+      "type": "해외저널",
+      "topics": [
+        "산업·기타"
+      ],
+      "venue": "Information Systems Frontiers",
+      "doi": "10.1007/s10796-019-09977-z",
+      "award": ""
     },
     {
       "id": 70,
       "title": "Is Imitation Bad for the Production of Creative Works?",
-      "detail": "Review of Network Economics, 2021.01. With S. Bae",
+      "detail": "Bae, Sang Hoo, and Kyeongwon Yoo (2021). Review of Network Economics, 19(2), 115–144.",
       "ym": "202101",
       "type": "해외저널",
       "topics": [
         "산업·기타"
       ],
-      "venue": "Review of Network Economics"
+      "venue": "Review of Network Economics",
+      "doi": "10.1515/rne-2020-0012",
+      "award": ""
     },
     {
       "id": 71,
@@ -433,19 +480,36 @@
       "topics": [
         "가계저축·자산"
       ],
-      "venue": "한국의 사회동향 2020 (통계개발원)"
+      "venue": "한국의 사회동향 2020 (통계개발원)",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 72,
-      "title": "중·고령자가구의 은퇴전후 자산보유 행태 분석",
-      "detail": "소비자정책교육연구, 2020.12. 서인주 외 공저",
+      "title": "중·고령자가구의 은퇴 전후 자산보유 행태 분석",
+      "detail": "유경원·서인주·정지수 (2020). 소비자정책교육연구, 16(4), 1–27.",
       "ym": "202012",
       "type": "국내저널",
       "topics": [
         "고령화·연금",
         "가계저축·자산"
       ],
-      "venue": "소비자정책교육연구"
+      "venue": "소비자정책교육연구",
+      "doi": "10.15790/cope.2020.16.4.001",
+      "award": ""
+    },
+    {
+      "id": 74,
+      "title": "빅데이터를 활용한 개인회생 및 개인파산 실적 예측: 검색지수와 신청건수의 관계 분석",
+      "detail": "유경원·최동욱·정지수 (2020). 소비자학연구, 31(1), 113–132.",
+      "ym": "202002",
+      "type": "국내저널",
+      "topics": [
+        "서민금융·신용"
+      ],
+      "venue": "소비자학연구",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 73,
@@ -456,41 +520,23 @@
       "topics": [
         "서민금융·신용"
       ],
-      "venue": "APEC Study Series 20-03, KIEP"
-    },
-    {
-      "id": 74,
-      "title": "빅데이터를 활용한 개인회생 및 개인파산 실적 예측",
-      "detail": "소비자학연구, 2020.03. 최동욱 외 공저",
-      "ym": "202003",
-      "type": "국내저널",
-      "topics": [
-        "서민금융·신용"
-      ],
-      "venue": "소비자학연구"
-    },
-    {
-      "id": 75,
-      "title": "The Utility of Information Security Training and Education on Cybersecurity Incidents: An Empirical Evidence",
-      "detail": "Information Systems Frontiers, 2019.12. With Kwon et al.",
-      "ym": "201912",
-      "type": "해외저널",
-      "topics": [
-        "산업·기타"
-      ],
-      "venue": "Information Systems Frontiers"
+      "venue": "APEC Study Series 20-03, KIEP",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 76,
       "title": "지역별 상속의향 차이에 관한 연구",
-      "detail": "서울도시연구, 2019.03. 유승동 외 공저",
+      "detail": "유승동·유경원·오경헌 (2019). 서울도시연구, 20(1), 135–149.",
       "ym": "201903",
       "type": "국내저널",
       "topics": [
         "소득분배",
         "가계저축·자산"
       ],
-      "venue": "서울도시연구"
+      "venue": "서울도시연구",
+      "doi": "10.23129/seouls.20.1.201903.135",
+      "award": ""
     },
     {
       "id": 77,
@@ -501,64 +547,76 @@
       "topics": [
         "고령화·연금"
       ],
-      "venue": "국민연금연구원"
-    },
-    {
-      "id": 1,
-      "title": "The Effect of Piracy and Digital Rights Management on Vertically Related Content Industries",
-      "detail": "Review of Network Economics, 2018.06. With S. Bae et al.",
-      "ym": "201806",
-      "type": "해외저널",
-      "topics": [
-        "산업·기타"
-      ],
-      "venue": "Review of Network Economics"
+      "venue": "국민연금연구원",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 2,
-      "title": "CCR-CUSUM 검정을 활용한 이자율 기간구조에 대한 실증분석",
-      "detail": "금융연구, 2018.03. 김기호 공저",
+      "title": "CCR-CUSUM 검정을 활용한 이자율기간구조에 대한 실증분석",
+      "detail": "김기호·유경원 (2018). 금융연구, 32(1), 45–89.",
       "ym": "201803",
       "type": "국내저널",
       "topics": [
         "통화·금융정책"
       ],
-      "venue": "금융연구"
+      "venue": "금융연구",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 3,
       "title": "우리나라 가계의 동태적 부채보유 행태에 대한 분석",
-      "detail": "통계연구, 2017.12. 황진태 공저",
+      "detail": "유경원·황진태 (2017). 통계연구, 22(4), 50–74.",
       "ym": "201712",
       "type": "국내저널",
       "topics": [
         "가계부채"
       ],
-      "venue": "통계연구"
+      "venue": "통계연구",
+      "doi": "10.22886/jkos.2017.22.4.50",
+      "award": ""
     },
     {
       "id": 4,
       "title": "가계부채와 자산분배",
-      "detail": "한국경제연구, 36(3), 2017.09. 정지수 공저",
+      "detail": "정지수·유경원·서은숙 (2017). 한국경제연구, 35(3), 5–30.",
       "ym": "201709",
       "type": "국내저널",
       "topics": [
         "가계부채",
         "소득분배"
       ],
-      "venue": "한국경제연구"
+      "venue": "한국경제연구",
+      "doi": "",
+      "award": ""
+    },
+    {
+      "id": 1,
+      "title": "The Effect of Piracy and Digital Rights Management on Vertically Related Content Industries",
+      "detail": "Bae, Sang Hoo, Myungsup Kim, and Kyeongwon Yoo (2017). Review of Network Economics, 16(1), 1–26. 온라인 공개: 2018.06.29.",
+      "ym": "201703",
+      "type": "해외저널",
+      "topics": [
+        "산업·기타"
+      ],
+      "venue": "Review of Network Economics",
+      "doi": "10.1515/rne-2017-0035",
+      "award": ""
     },
     {
       "id": 5,
       "title": "국민연금이 저축에 미치는 영향 연구: 미시자료 분석을 중심으로",
-      "detail": "한국경제연구, 36(1), 2017.03. 유승동 공저",
+      "detail": "유경원·유승동 (2017). 한국경제연구, 35(1), 5–39.",
       "ym": "201703",
       "type": "국내저널",
       "topics": [
         "가계저축·자산",
         "고령화·연금"
       ],
-      "venue": "한국경제연구"
+      "venue": "한국경제연구",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 6,
@@ -570,51 +628,61 @@
         "가계부채",
         "소득분배"
       ],
-      "venue": "통계청 통계개발원"
+      "venue": "통계청 통계개발원",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 7,
       "title": "가계부채의 리스크 요인 분석: 경기도 지역을 중심으로",
-      "detail": "한국경제연구, 35(3), 2016.09. 김기호 공저",
+      "detail": "유경원·김기호 (2016). 한국경제연구, 34(3), 75–125.",
       "ym": "201609",
       "type": "국내저널",
       "topics": [
         "가계부채"
       ],
-      "venue": "한국경제연구"
+      "venue": "한국경제연구",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 8,
       "title": "은퇴가 중·고령자 가구의 소비지출 변화에 미치는 영향",
-      "detail": "소비자정책교육연구, 12(2), 2016.06",
+      "detail": "유경원·서인주 (2016). 소비자정책교육연구, 12(2), 19–38.",
       "ym": "201606",
       "type": "국내저널",
       "topics": [
         "고령화·연금"
       ],
-      "venue": "소비자정책교육연구"
+      "venue": "소비자정책교육연구",
+      "doi": "10.15790/cope.2016.12.2.019",
+      "award": ""
     },
     {
       "id": 9,
-      "title": "미소금융사업의 연체 결정요인 및 효율성 분석",
-      "detail": "금융안정연구, 17(1), 2016.06",
+      "title": "미소금융 사업의 연체 결정요인 및 효율성 분석",
+      "detail": "유경원 (2016). 금융안정연구, 17(1), 39–65.",
       "ym": "201606",
       "type": "국내저널",
       "topics": [
         "서민금융·신용"
       ],
-      "venue": "금융안정연구"
+      "venue": "금융안정연구",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 10,
       "title": "조세 및 재정지출 정책의 소득재분배 효과 분석",
-      "detail": "응용경제, 18(2), 2016.06. 전규식·정지수 공저",
+      "detail": "전규식·정지수·유경원 (2016). 응용경제, 18(2), 125–165.",
       "ym": "201606",
       "type": "국내저널",
       "topics": [
         "소득분배"
       ],
-      "venue": "응용경제"
+      "venue": "응용경제",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 100003,
@@ -625,7 +693,9 @@
       "topics": [
         "서민금융·신용"
       ],
-      "venue": "예금보험공사 용역보고서"
+      "venue": "예금보험공사 용역보고서",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 11,
@@ -637,30 +707,49 @@
         "소득분배",
         "가계저축·자산"
       ],
-      "venue": "통계청 통계개발원"
+      "venue": "통계청 통계개발원",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 12,
       "title": "통화정책 효과의 지역적 차이에 대한 분석",
-      "detail": "보험금융연구, 26(4), 2015.11. 김기호 공저",
+      "detail": "김기호·유경원 (2015). 보험금융연구, 26(4), 3–37.",
       "ym": "201511",
       "type": "국내저널",
       "topics": [
         "통화·금융정책"
       ],
-      "venue": "보험금융연구"
+      "venue": "보험금융연구",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 13,
       "title": "개인 채무조정 과정에서 채무자와 채권자의 전략적 행동에 대한 분석",
-      "detail": "소비자문제연구, 46(2), 2015.08",
+      "detail": "유경원 (2015). 소비자문제연구, 46(2), 23–43.",
       "ym": "201508",
       "type": "국내저널",
       "topics": [
         "서민금융·신용",
         "가계부채"
       ],
-      "venue": "소비자문제연구"
+      "venue": "소비자문제연구",
+      "doi": "10.15723/jcps.46.2.201508.23",
+      "award": ""
+    },
+    {
+      "id": 14,
+      "title": "Economic Modeling of Innovation in the Creative Industries and Its Implications",
+      "detail": "Bae, Sang Hoo, and Kyeongwon Yoo (2015). Technological Forecasting and Social Change, 96, 101–110.",
+      "ym": "201507",
+      "type": "해외저널",
+      "topics": [
+        "산업·기타"
+      ],
+      "venue": "Technological Forecasting and Social Change",
+      "doi": "10.1016/j.techfore.2015.02.010",
+      "award": ""
     },
     {
       "id": 15,
@@ -672,29 +761,22 @@
         "가계부채",
         "통화·금융정책"
       ],
-      "venue": "캠코리뷰"
-    },
-    {
-      "id": 14,
-      "title": "Economic Modeling of Innovation in the Creative Industries and Its Implications",
-      "detail": "Technological Forecasting and Social Change, 96, pp.101-110, 2015. With S. Bae",
-      "ym": "2015",
-      "type": "해외저널",
-      "topics": [
-        "산업·기타"
-      ],
-      "venue": "Technological Forecasting and Social Change"
+      "venue": "캠코리뷰",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 16,
       "title": "가계부채 확대가 실물부문 리스크에 미치는 영향",
-      "detail": "한국경제의 분석, 21(1), 2015.04. 서은숙 공저",
+      "detail": "유경원·서은숙 (2015). 한국경제의 분석, 21(1), 65–134.",
       "ym": "201504",
       "type": "국내저널",
       "topics": [
         "가계부채"
       ],
-      "venue": "한국경제의 분석"
+      "venue": "한국경제의 분석",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 18,
@@ -705,18 +787,22 @@
       "topics": [
         "고령화·연금"
       ],
-      "venue": "한국보건사회연구원"
+      "venue": "한국보건사회연구원",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 17,
       "title": "창조경제 활성화를 위한 금융지원 방안에 대한 연구: 신용보증제도를 중심으로",
-      "detail": "벤처창업연구, 9(6), 2014.12. 김경근 외 공저",
+      "detail": "유경원·김경근·배상후 (2014). 벤처창업연구, 9(6), 47–64.",
       "ym": "201412",
       "type": "국내저널",
       "topics": [
         "서민금융·신용"
       ],
-      "venue": "벤처창업연구"
+      "venue": "벤처창업연구",
+      "doi": "10.16972/apjbve.9.6.201412.47",
+      "award": ""
     },
     {
       "id": 100004,
@@ -727,7 +813,9 @@
       "topics": [
         "서민금융·신용"
       ],
-      "venue": "예금보험공사 용역보고서"
+      "venue": "예금보험공사 용역보고서",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 100005,
@@ -738,7 +826,9 @@
       "topics": [
         "고령화·연금"
       ],
-      "venue": "금융연구 Working Paper 14-09"
+      "venue": "금융연구 Working Paper 14-09",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 19,
@@ -749,7 +839,9 @@
       "topics": [
         "가계부채"
       ],
-      "venue": "캠코리뷰: 금융과 국가자산"
+      "venue": "캠코리뷰: 금융과 국가자산",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 20,
@@ -760,7 +852,9 @@
       "topics": [
         "산업·기타"
       ],
-      "venue": "Institute of Comparative Economic Studies, Hosei University"
+      "venue": "Institute of Comparative Economic Studies, Hosei University",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 100006,
@@ -771,7 +865,9 @@
       "topics": [
         "산업·기타"
       ],
-      "venue": "한국경제연구원"
+      "venue": "한국경제연구원",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 100007,
@@ -782,7 +878,9 @@
       "topics": [
         "서민금융·신용"
       ],
-      "venue": "휴면예금관리재단 용역보고서"
+      "venue": "휴면예금관리재단 용역보고서",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 100008,
@@ -794,7 +892,9 @@
         "가계부채",
         "소득분배"
       ],
-      "venue": "국회예산정책처 정책연구용역사업 보고서"
+      "venue": "국회예산정책처 정책연구용역사업 보고서",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 100009,
@@ -805,7 +905,9 @@
       "topics": [
         "산업·기타"
       ],
-      "venue": "금융연구 Working Paper 13-11"
+      "venue": "금융연구 Working Paper 13-11",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 100010,
@@ -816,7 +918,9 @@
       "topics": [
         "서민금융·신용"
       ],
-      "venue": "현대경제연구원 연구보고서"
+      "venue": "현대경제연구원 연구보고서",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 21,
@@ -827,7 +931,9 @@
       "topics": [
         "고령화·연금"
       ],
-      "venue": "한국보건사회연구원"
+      "venue": "한국보건사회연구원",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 22,
@@ -838,18 +944,22 @@
       "topics": [
         "고령화·연금"
       ],
-      "venue": "보험연구원"
+      "venue": "보험연구원",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 23,
       "title": "가계부채의 확대와 대출제약",
-      "detail": "경제분석, 18(1), 한국은행, 2012.03. 변혜원 공저",
+      "detail": "유경원·변혜원 (2012). 경제분석, 18(1), 61–83.",
       "ym": "201203",
       "type": "국내저널",
       "topics": [
         "가계부채"
       ],
-      "venue": "경제분석"
+      "venue": "경제분석",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 100011,
@@ -860,7 +970,9 @@
       "topics": [
         "산업·기타"
       ],
-      "venue": "경제·인문사회연구회 공생발전 협동연구총서 12-01-29"
+      "venue": "경제·인문사회연구회 공생발전 협동연구총서 12-01-29",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 24,
@@ -871,7 +983,9 @@
       "topics": [
         "가계부채"
       ],
-      "venue": "The Aoyama Journal of International Politics, Economics and Communication"
+      "venue": "The Aoyama Journal of International Politics, Economics and Communication",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 100012,
@@ -882,18 +996,36 @@
       "topics": [
         "산업·기타"
       ],
-      "venue": "국회예산정책처 정책연구용역사업 보고서"
+      "venue": "국회예산정책처 정책연구용역사업 보고서",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 26,
       "title": "한국의 가계저축률 하락 요인에 관한 연구",
-      "detail": "유라시아연구, 8(1), 2011.03. 이혜은 공저",
+      "detail": "유경원·이혜은 (2011). 유라시아연구, 8(1), 51–69.",
       "ym": "201103",
       "type": "국내저널",
       "topics": [
         "가계저축·자산"
       ],
-      "venue": "유라시아연구"
+      "venue": "유라시아연구",
+      "doi": "10.31203/aepa.2011.8.1.004",
+      "award": ""
+    },
+    {
+      "id": 25,
+      "title": "인구고령화와 가계의 금융자산선택: 이론 및 실증분석",
+      "detail": "이상호·유경원·이상헌 (2011). 한국경제연구, 29(1), 39–75.",
+      "ym": "201103",
+      "type": "국내저널",
+      "topics": [
+        "고령화·연금",
+        "가계저축·자산"
+      ],
+      "venue": "한국경제연구",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 100013,
@@ -904,30 +1036,22 @@
       "topics": [
         "산업·기타"
       ],
-      "venue": "Knowledge Sharing Program"
-    },
-    {
-      "id": 25,
-      "title": "인구고령화와 가계의 금융자산선택: 이론 및 실증분석",
-      "detail": "한국경제연구, 29(1), 2011.03. 이상호 외 공저",
-      "ym": "201103",
-      "type": "국내저널",
-      "topics": [
-        "고령화·연금",
-        "가계저축·자산"
-      ],
-      "venue": "한국경제연구"
+      "venue": "Knowledge Sharing Program",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 27,
       "title": "교육비 부담이 가계 저축 및 소비행태에 미치는 영향",
-      "detail": "소비자학연구, 21(4), 2010.12",
+      "detail": "유경원 (2010). 소비자학연구, 21(4), 135–160.",
       "ym": "201012",
       "type": "국내저널",
       "topics": [
         "가계저축·자산"
       ],
-      "venue": "소비자학연구"
+      "venue": "소비자학연구",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 28,
@@ -938,18 +1062,22 @@
       "topics": [
         "가계부채"
       ],
-      "venue": "통계개발원"
+      "venue": "통계개발원",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 29,
       "title": "가구패널자료 접속을 통한 외환위기 전후 유동성제약 변화 연구",
-      "detail": "응용경제, 12(2), 2010.09. 김기호 외 공저",
+      "detail": "김기호·유경원·이상헌 (2010). 응용경제, 12(2), 169–198.",
       "ym": "201009",
       "type": "국내저널",
       "topics": [
         "가계저축·자산"
       ],
-      "venue": "응용경제"
+      "venue": "응용경제",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 30,
@@ -960,29 +1088,35 @@
       "topics": [
         "통화·금융정책"
       ],
-      "venue": "보험연구원"
+      "venue": "보험연구원",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 31,
       "title": "가계부채 문제에 관한 분석: 미시자료를 중심으로",
-      "detail": "경제분석, 15(4), 2009.12",
+      "detail": "유경원 (2009). 경제분석, 15(4), 1–32.",
       "ym": "200912",
       "type": "국내저널",
       "topics": [
         "가계부채"
       ],
-      "venue": "경제분석"
+      "venue": "경제분석",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 32,
-      "title": "기후변화와 가계의 위험관리",
-      "detail": "보험금융연구, 20(1), 2009.03. 노용환 공저",
+      "title": "기후변화와 가계의 위험관리: 가계 자산구성을 중심으로",
+      "detail": "노용환·유경원 (2009). 보험금융연구, 20(1), 107–149.",
       "ym": "200903",
       "type": "국내저널",
       "topics": [
         "산업·기타"
       ],
-      "venue": "보험금융연구"
+      "venue": "보험금융연구",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 33,
@@ -993,18 +1127,36 @@
       "topics": [
         "통화·금융정책"
       ],
-      "venue": "보험연구원"
+      "venue": "보험연구원",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 34,
       "title": "인구고령화가 인적자본 투자 및 금융시장에 미치는 영향",
-      "detail": "보험개발연구, 19(3), 2008.11. 김기호 공저",
+      "detail": "김기호·유경원 (2008). 보험개발연구, 19(3), 165–207.",
       "ym": "200811",
       "type": "국내저널",
       "topics": [
         "고령화·연금"
       ],
-      "venue": "보험개발연구"
+      "venue": "보험개발연구",
+      "doi": "",
+      "award": ""
+    },
+    {
+      "id": 37,
+      "title": "Internet, Inequality, and Growth",
+      "detail": "Noh, Yong-Hwan, and Kyeongwon Yoo (2008). Journal of Policy Modeling, 30(6), 1005–1016.",
+      "ym": "200811",
+      "type": "해외저널",
+      "topics": [
+        "소득분배",
+        "산업·기타"
+      ],
+      "venue": "Journal of Policy Modeling",
+      "doi": "10.1016/j.jpolmod.2007.06.016",
+      "award": ""
     },
     {
       "id": 35,
@@ -1015,30 +1167,22 @@
       "topics": [
         "서민금융·신용"
       ],
-      "venue": "보험연구원"
-    },
-    {
-      "id": 37,
-      "title": "Internet, Inequality, and Growth",
-      "detail": "Journal of Policy Modeling, 30(6), 2008. With Yong-Hwan Noh",
-      "ym": "2008",
-      "type": "해외저널",
-      "topics": [
-        "소득분배",
-        "산업·기타"
-      ],
-      "venue": "Journal of Policy Modeling"
+      "venue": "보험연구원",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 36,
       "title": "우리나라 가계저축률 격차의 발생원인 분석",
-      "detail": "한국경제연구, 제22권, 2008.09. 서은숙 공저",
+      "detail": "유경원·서은숙 (2008). 한국경제연구, 22, 103–135.",
       "ym": "200809",
       "type": "국내저널",
       "topics": [
         "가계저축·자산"
       ],
-      "venue": "한국경제연구"
+      "venue": "한국경제연구",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 38,
@@ -1049,7 +1193,9 @@
       "topics": [
         "통화·금융정책"
       ],
-      "venue": "금융경제연구원"
+      "venue": "금융경제연구원",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 39,
@@ -1060,7 +1206,9 @@
       "topics": [
         "산업·기타"
       ],
-      "venue": "금융경제연구원"
+      "venue": "금융경제연구원",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 40,
@@ -1071,29 +1219,49 @@
       "topics": [
         "서민금융·신용"
       ],
-      "venue": "중소기업연구원"
+      "venue": "중소기업연구원",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 41,
       "title": "Precautionary Behavior, Migrant Networks, and Household Consumption Decisions: An Empirical Analysis Using Household Panel Data from Rural China",
-      "detail": "Review of Economics and Statistics, 89(3), 2007.08. With John Giles",
+      "detail": "Giles, John, and Kyeongwon Yoo (2007). Review of Economics and Statistics, 89(3), 534–551.",
       "ym": "200708",
       "type": "해외저널",
       "topics": [
         "가계저축·자산"
       ],
-      "venue": "Review of Economics and Statistics"
+      "venue": "Review of Economics and Statistics",
+      "doi": "10.1162/rest.89.3.534",
+      "award": ""
     },
     {
       "id": 42,
       "title": "국가별 패널자료를 이용한 자살률 결정요인 분석",
-      "detail": "한국경제연구, 제18권, 2007.06. 노용환 공저",
+      "detail": "유경원·노용환 (2007). 한국경제연구, 18, 59–78.",
       "ym": "200706",
       "type": "국내저널",
       "topics": [
         "산업·기타"
       ],
-      "venue": "한국경제연구"
+      "venue": "한국경제연구",
+      "doi": "",
+      "award": ""
+    },
+    {
+      "id": 43,
+      "title": "우리나라 개인파산의 결정요인 분석과 시사점",
+      "detail": "유경원 (2006). 경제분석, 12(3), 157–184.",
+      "ym": "200609",
+      "type": "국내저널",
+      "topics": [
+        "서민금융·신용",
+        "가계부채"
+      ],
+      "venue": "경제분석",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 44,
@@ -1104,30 +1272,9 @@
       "topics": [
         "가계부채"
       ],
-      "venue": "Housing and Mortgage Markets in the SEACEN Countries"
-    },
-    {
-      "id": 43,
-      "title": "우리나라 개인파산의 결정요인과 시사점",
-      "detail": "경제분석, 12(3), 2006.09",
-      "ym": "200609",
-      "type": "국내저널",
-      "topics": [
-        "서민금융·신용",
-        "가계부채"
-      ],
-      "venue": "경제분석"
-    },
-    {
-      "id": 46,
-      "title": "Empirical Analysis of Precautionary Portfolio Allocation: Evidence for Korea",
-      "detail": "Economic Papers, 8(1), The Bank of Korea, 2005.08",
-      "ym": "200508",
-      "type": "국내저널",
-      "topics": [
-        "가계저축·자산"
-      ],
-      "venue": "Economic Papers (Bank of Korea)"
+      "venue": "Housing and Mortgage Markets in the SEACEN Countries",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 45,
@@ -1138,7 +1285,22 @@
       "topics": [
         "서민금융·신용"
       ],
-      "venue": "한국중소기업학회"
+      "venue": "한국중소기업학회",
+      "doi": "",
+      "award": ""
+    },
+    {
+      "id": 46,
+      "title": "Empirical Analysis of Precautionary Portfolio Allocation: Evidence for Korea",
+      "detail": "Economic Papers, 8(1), The Bank of Korea, 2005.08",
+      "ym": "200508",
+      "type": "국내저널",
+      "topics": [
+        "가계저축·자산"
+      ],
+      "venue": "Economic Papers (Bank of Korea)",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 47,
@@ -1149,7 +1311,9 @@
       "topics": [
         "서민금융·신용"
       ],
-      "venue": "한국은행"
+      "venue": "한국은행",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 48,
@@ -1160,29 +1324,22 @@
       "topics": [
         "통화·금융정책"
       ],
-      "venue": "금융경제총서"
+      "venue": "금융경제총서",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 49,
-      "title": "우리나라 가계의 예비적 자산선택에 관한 실증분석",
-      "detail": "경제분석, 10(3), 2004.09",
+      "title": "우리나라 가계의 예비적 자산선택행태에 관한 연구",
+      "detail": "유경원 (2004). 경제분석, 10(3), 112–143.",
       "ym": "200409",
       "type": "국내저널",
       "topics": [
         "가계저축·자산"
       ],
-      "venue": "경제분석"
-    },
-    {
-      "id": 51,
-      "title": "Rural-urban Migration Decisions in China: Evidence from Rural Household Panel Data",
-      "detail": "대외경제연구, 8(1), pp.59-91, 2004.06",
-      "ym": "200406",
-      "type": "국내저널",
-      "topics": [
-        "산업·기타"
-      ],
-      "venue": "대외경제연구"
+      "venue": "경제분석",
+      "doi": "10.23299/bokeri.2004.10.3.004",
+      "award": ""
     },
     {
       "id": 50,
@@ -1193,18 +1350,35 @@
       "topics": [
         "산업·기타"
       ],
-      "venue": "International Development Working Paper"
+      "venue": "International Development Working Paper",
+      "doi": "",
+      "award": ""
+    },
+    {
+      "id": 51,
+      "title": "Rural-urban Migration Decisions in China: Evidence from Rural Household Panel Data",
+      "detail": "Yoo, Kyeongwon (2004). 대외경제연구, 8(1), 59–90.",
+      "ym": "200406",
+      "type": "국내저널",
+      "topics": [
+        "산업·기타"
+      ],
+      "venue": "대외경제연구",
+      "doi": "10.11644/KIEP.JEAI.2004.8.1.115",
+      "award": ""
     },
     {
       "id": 52,
       "title": "Emergence of Wealth Inequality in China: Evidence from Rural Household Survey, 1986-2000",
-      "detail": "대외경제연구, 7(2), 2003.12",
+      "detail": "Yoo, Kyeongwon (2003). 대외경제연구, 7(2), 155–182.",
       "ym": "200312",
       "type": "국내저널",
       "topics": [
         "소득분배"
       ],
-      "venue": "대외경제연구"
+      "venue": "대외경제연구",
+      "doi": "10.11644/KIEP.JEAI.2003.7.2.110",
+      "award": ""
     },
     {
       "id": 53,
@@ -1215,7 +1389,9 @@
       "topics": [
         "소득분배"
       ],
-      "venue": "한국개발연구원"
+      "venue": "한국개발연구원",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 54,
@@ -1226,7 +1402,9 @@
       "topics": [
         "통화·금융정책"
       ],
-      "venue": "한국개발연구원"
+      "venue": "한국개발연구원",
+      "doi": "",
+      "award": ""
     },
     {
       "id": 55,
@@ -1237,7 +1415,9 @@
       "topics": [
         "통화·금융정책"
       ],
-      "venue": "한국개발연구원"
+      "venue": "한국개발연구원",
+      "doi": "",
+      "award": ""
     }
   ],
   "awards": [
@@ -1247,24 +1427,24 @@
       "note": "서민금융 정책 자문과 전문성 강화에 기여"
     },
     {
-      "date": "",
+      "date": "2025",
+      "title": "한국소비자정책교육학회 최우수논문상",
+      "note": "디지털 금융 확산의 영향과 디지털 금융소외 원인 분석 (2024년 논문)"
+    },
+    {
+      "date": "2025.04.19",
       "title": "한국소비자학회 우수논문상",
-      "note": "가계부채 규제가 금융안정성과 소득분배에 미치는 영향 (2024년 논문)"
+      "note": "가계부채 규제가 금융 안정성과 소득분배에 미치는 영향 (2024년 논문)"
     },
     {
-      "date": "",
-      "title": "소비자정책교육학회 최우수논문상",
-      "note": "디지털 금융확산의 영향과 디지털 금융소외 원인 분석 (2024년 논문)"
-    },
-    {
-      "date": "",
+      "date": "2024",
       "title": "한국FP학회 우수논문상",
       "note": "위험회피도와 금리민감도가 금융소비자의 의사결정에 미치는 영향 (2024년 논문)"
     },
     {
-      "date": "",
-      "title": "소비자정책교육학회 우수논문상",
-      "note": "은행 지점망 축소의 영향과 금융소외 발생원인에 관한 실증연구 (2022년 논문)"
+      "date": "2023",
+      "title": "한국소비자정책교육학회 우수논문상",
+      "note": "은행 지점망 축소의 영향과 금융소외 발생 원인에 관한 실증연구 (2022년 논문)"
     }
   ],
   "projects": [
@@ -1284,55 +1464,55 @@
       "year": "2025",
       "org": "한국금융연구원",
       "title": "거시건전성 규제가 부의 불평등에 미치는 영향 분석",
-      "role": "PM"
+      "role": "연구책임자"
     },
     {
       "year": "2025",
       "org": "한국자산관리공사",
       "title": "새출발기금 사업의 경제·사회적 성과 분석",
-      "role": "PM"
+      "role": "연구책임자"
     },
     {
       "year": "2024",
       "org": "한국자산관리공사",
       "title": "자산매입 후 임대프로그램 경제적 효과 분석",
-      "role": "PM"
+      "role": "연구책임자"
     },
     {
       "year": "2024",
       "org": "전략물자관리원",
       "title": "미국의 세컨더리 보이콧 제재가 우리 기업 및 금융기관에 미치는 영향",
-      "role": "PM"
+      "role": "연구책임자"
     },
     {
       "year": "2023",
       "org": "한국개발연구원",
       "title": "가계부채 관련 규제가 은행권에 미치는 영향 분석",
-      "role": "PM"
+      "role": "연구책임자"
     },
     {
       "year": "2023",
       "org": "한국은행",
       "title": "부의 양극화 현상과 금융안정 간 상호 영향: 소득불평등과 가계부채 관계 분석",
-      "role": "PM"
+      "role": "연구책임자"
     },
     {
-      "year": "2022",
+      "year": "2022–2023",
       "org": "우정사업본부",
       "title": "우체국예금 고객관리 방안",
-      "role": "PM"
+      "role": "연구책임자"
     },
     {
       "year": "2022",
       "org": "우정사업본부",
       "title": "우체국 창구망을 활용한 보편적 금융서비스 제공 방안",
-      "role": "PM"
+      "role": "연구책임자"
     },
     {
       "year": "2021",
       "org": "한국보건사회연구원",
       "title": "사회보장 재정위험 요인 분석",
-      "role": "PM"
+      "role": "연구책임자(위탁과제)"
     }
   ],
   "books": [
@@ -1354,5 +1534,21 @@
     "outlet": "내일신문 경제시평",
     "date": "2026.12.02",
     "url": "https://www.naeil.com/news/read/610842"
-  }
+  },
+  "doctoralSupervision": [
+    {
+      "name": "정지수",
+      "date": "2026.02",
+      "degree": "박사",
+      "role": "주지도",
+      "title": "가계부채와 자산불평등 간 관계 분석과 거시건전성 정책의 역할"
+    },
+    {
+      "name": "정성수",
+      "date": "2023.08",
+      "degree": "박사",
+      "role": "주지도",
+      "title": "개발재원으로서 한국 공적개발원조와 해외직접투자의 역할 수행에 관한 연구"
+    }
+  ]
 }
