@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { baseOpenGraph } from "@/lib/site";
+import { profile as staticProfile } from "@/data/profile";
 import { trajectory } from "@/data/career";
 import { getEducation, getCareer, getProfile, getPublications } from "@/lib/content";
 import Faq from "@/components/Faq";
@@ -12,7 +13,7 @@ import SectionTitle from "@/components/SectionTitle";
 export const metadata: Metadata = {
   title: "약력",
   description:
-    "가계금융과 포용금융을 연구하는 유경원 교수의 학력·경력·정책 활동. 한국개발연구원(KDI), 한국은행, 보험연구원을 거쳐 상명대학교 경제금융학부 재직.",
+    "가계금융, 포용금융·개발금융, 정책평가를 연구하는 유경원 교수의 학력·경력·정책 활동. 한국개발연구원(KDI), 한국은행, 보험연구원을 거쳐 상명대학교 경제금융학부 재직.",
   alternates: { canonical: "/profile/", types: { "application/rss+xml": "/rss.xml" } },
   openGraph: { ...baseOpenGraph, url: "/profile/" },
 };
@@ -38,6 +39,25 @@ export default async function ProfilePage() {
         title="약력"
         desc="연구기관(KDI) · 중앙은행(한국은행) · 정책연구원(보험연구원) · 대학을 모두 거친 궤적입니다."
       />
+
+      <section className="section-y border-b border-slate-200/80 bg-white">
+        <div className="container-kwy">
+          <SectionTitle kicker="Research" title="연구 분야" desc="가계금융을 중심으로 세 분야의 연구를 이어 왔습니다." />
+          <div className="grid gap-8 md:grid-cols-3">
+            {staticProfile.researchAreas.map((area) => (
+              <div key={area.title} className="border-t border-slate-300 pt-5">
+                <h3 className="text-xl">{area.title}</h3>
+                <p lang="en" className="mt-1 text-sm text-slate-500">{area.titleEn}</p>
+                <p className="mt-3 text-base leading-relaxed text-slate-600">{area.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 max-w-3xl">
+            <h3 className="text-base font-semibold">향후 연구 방향</h3>
+            <p className="mt-2 text-base leading-relaxed text-slate-600">{staticProfile.futureResearch}</p>
+          </div>
+        </div>
+      </section>
 
       {/* 재직 궤적 요약 */}
       <section className="section-y border-b border-slate-200/80">
