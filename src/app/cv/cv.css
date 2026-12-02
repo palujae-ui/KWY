@@ -1,14 +1,17 @@
-.cv-page{max-width:1080px;padding-block:64px 88px;color:#263648}
+.cv-page{max-width:1080px;padding-block:48px 72px;color:#263648;font-family:"Noto Serif KR",Batang,"Times New Roman",serif;font-weight:500}
 .cv-header{padding-bottom:32px;border-bottom:2px solid #1e3a5f}
 .cv-title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin:26px 0 20px}
 .cv-title-row h1{font-size:2.7rem;font-weight:700;color:#172b43;letter-spacing:-.04em;line-height:1.25}
-.cv-title-row h1 span{display:block;font-family:var(--font-sans);font-size:1.12rem;letter-spacing:.04em;font-weight:500;margin-top:8px}
+.cv-title-row h1 span{display:block;font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;letter-spacing:.02em;font-weight:400;margin-top:8px}
 .cv-affiliation{margin-top:14px;font-size:.96rem}
 .cv-updated{font-size:.78rem;color:#667382;line-height:1.9;text-align:right;flex-shrink:0}
 .cv-lede{font-size:1.15rem;font-weight:600;color:#1e3a5f;margin-bottom:12px}
 .cv-intro{max-width:74ch;font-size:.98rem;line-height:1.9;word-break:keep-all;overflow-wrap:anywhere}
 .cv-contact{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px;font-size:.88rem}
 .cv-contact a{display:inline-flex;align-items:center;min-height:44px;color:#1e3a5f;text-decoration:underline;text-underline-offset:4px}
+.cv-fields{font-size:.95rem;line-height:1.9;margin-top:16px;overflow-wrap:anywhere}
+.cv-fields strong{margin-right:10px;font-weight:700}
+.cv-contact,.cv-actions,.cv-nav,.cv-updated,.cv-footer{font-family:var(--font-sans)}
 .cv-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px}
 .cv-actions button{margin-top:0;min-height:48px}
 .cv-download{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 23px;border:1px solid #1e3a5f;background:#1e3a5f;color:#fff;font-size:.91rem;font-weight:600;border-radius:4px}
@@ -39,7 +42,7 @@
 .cv-publications{padding-left:25px;list-style:decimal}
 .cv-publications li{padding:0 0 17px 7px;margin:0 0 16px;border-bottom:1px solid #e7eaee;line-height:1.7;font-size:.94rem;break-inside:avoid}
 .cv-publications li::marker{font-size:.78rem;color:#697584}
-.cv-publications strong{font-weight:550;color:#263648;word-break:keep-all;overflow-wrap:anywhere}
+.cv-publications strong{font-weight:500;color:#263648;word-break:keep-all;overflow-wrap:anywhere}
 .cv-publications p{font-size:.84rem;color:#667382;margin-top:5px;line-height:1.7;overflow-wrap:anywhere}
 .cv-book-list{display:grid;gap:15px;margin-bottom:20px}
 .cv-book-list strong{font-weight:600}
