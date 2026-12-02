@@ -1,7 +1,10 @@
 /* Public book samples and policy award: use the site's existing editorial palette. */
 #books-in-progress { color: var(--color-fg-2); line-height: 1.8; scroll-margin-top: 72px; }
 #books-in-progress h2 { font-size: clamp(1.75rem, 2.8vw, 2.1rem); }
-#books-in-progress .kw-books-intro { max-width: 48em; margin: 16px 0 36px; color: var(--color-slate-600); }
+#books-in-progress .kw-books-intro { max-width: 48em; margin: 16px 0 24px; color: var(--color-slate-600); }
+#books-in-progress .kw-sample-shortcuts { margin-bottom: 32px; }
+#books-in-progress .kw-sample-shortcuts-label { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--color-slate-600); }
+#books-in-progress .kw-sample-shortcuts-links { display: flex; flex-wrap: wrap; gap: 12px; }
 #books-in-progress .kw-books-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 #books-in-progress .kw-book { min-width: 0; background: var(--color-surface); border: 1px solid var(--color-border); border-top: 2px solid var(--color-accent); border-radius: 3px; padding: 24px; display: flex; flex-direction: column; }
 #books-in-progress .kw-book-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--color-muted); margin: 0 0 18px; }
@@ -13,8 +16,8 @@
 #books-in-progress .kw-book-link { padding-top: 12px; border-top: 1px solid var(--color-border); }
 #books-in-progress a { color: var(--color-accent); text-decoration: underline; text-decoration-color: rgb(30 58 95 / .3); text-underline-offset: 4px; }
 #books-in-progress a:hover { text-decoration-color: currentColor; }
-#books-in-progress .kw-book-link a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; max-width: 100%; padding: 10px 16px; border: 1px solid var(--color-accent); border-radius: 3px; background: var(--color-accent); color: var(--color-accent-on); font-size: 16px; font-weight: 600; text-decoration: none; text-align: center; }
-#books-in-progress .kw-book-link a:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+#books-in-progress .kw-book-link a, #books-in-progress .kw-sample-shortcuts-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; max-width: 100%; padding: 10px 16px; border: 1px solid var(--color-accent); border-radius: 3px; background: var(--color-accent); color: var(--color-accent-on); font-size: 16px; font-weight: 600; text-decoration: none; text-align: center; }
+#books-in-progress .kw-book-link a:hover, #books-in-progress .kw-sample-shortcuts-links a:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
 #books-in-progress .kw-sample-desc { display: block; font-size: 14px; color: var(--color-slate-600); margin-top: 10px; }
 #books-in-progress .kw-related { border-top: 1px solid var(--color-border); padding-top: 16px; margin-top: 20px; }
 #books-in-progress .kw-related-label { display: block; color: var(--color-muted); font-size: 14px; margin-bottom: 5px; }
@@ -42,6 +45,7 @@
 #policy-activity-photo .kw-photo-meta { font-size: 14px; color: var(--color-muted); }
 #policy-activity-photo .kw-photo-copy { font-size: 16px; }
 @media (max-width: 900px) {
+  #books-in-progress .kw-sample-shortcuts-links { flex-direction: column; align-items: stretch; }
   #books-in-progress .kw-books-grid { grid-template-columns: 1fr; }
   #books-in-progress .kw-book { padding: 24px; }
   #policy-activity-photo { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; padding-top: 32px; }

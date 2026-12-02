@@ -9,6 +9,7 @@ const NAV = [
   { href: "/profile", label: "약력" },
   { href: "/research", label: "연구" },
   { href: "/insights", label: "정책·기고" },
+  { href: "/#books-in-progress", label: "책·견본" },
   { href: "/cv", label: "CV" },
 ];
 
@@ -85,6 +86,7 @@ export default function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
                     className={`flex items-center justify-between py-4 text-base ${
                       active ? "text-slate-900 font-semibold" : "text-slate-600"
