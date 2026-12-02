@@ -21,7 +21,8 @@ export default function PubRow({
           )}
           {pub.title}
         </h3>
-        <p className="mt-1 text-sm text-slate-500 italic">{pub.venue}</p>
+        <p className="mt-1 text-sm leading-relaxed text-slate-600">{pub.bibliography || pub.venue}</p>
+        {pub.doi && <a className="mt-1 inline-block text-sm underline underline-offset-4" href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" aria-label={`${pub.title} DOI 원문 페이지 (새 창)`}>논문 DOI ↗</a>}
         {(pub.topics.length > 0 || pub.award) && (
           <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
             {pub.topics.map((t) => (
