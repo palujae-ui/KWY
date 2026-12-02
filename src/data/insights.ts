@@ -143,13 +143,19 @@ export const columns: Column[] = [
 ];
 
 /**
- * 내일신문 외 매체 기고.
+ * 홈페이지에서 함께 소개하는 추가 기고 (관리자 DB 미등록 항목).
  *
  * columns 는 관리자 화면(Supabase)에서 관리하므로 코드에서 바꿔도 DB 값이 우선한다.
  * 여기 있는 항목은 페이지에서 columns 와 합쳐 URL 기준으로 중복 제거한다.
  * 관리자 화면에 같은 글을 등록하면 이 목록에서 지워도 된다.
  */
 export const extraColumns: Column[] = [
+  {
+    title: "성실 상환자에게 도움 안된 정책서민금융",
+    outlet: "내일신문 「경제시평」",
+    date: "2026.12.02",
+    url: "https://www.naeil.com/news/read/610842",
+  },
   {
     title: "사회 통합의 첫걸음 ‘장기 연체자 지원’",
     outlet: "서울경제 「사외칼럼」",

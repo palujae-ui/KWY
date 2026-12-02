@@ -9,6 +9,8 @@ import { getPublications, getProfile, getMedia } from "@/lib/content";
 import SectionTitle from "@/components/SectionTitle";
 import Portrait from "@/components/Portrait";
 import Faq from "@/components/Faq";
+import PolicyAward from "@/components/PolicyAward";
+import BooksInProgress from "@/components/BooksInProgress";
 import JsonLd from "@/components/JsonLd";
 import { buildHomeFaq } from "@/data/faq";
 import { homeSchema, faqSchema } from "@/lib/jsonld";
@@ -264,7 +266,12 @@ export default async function Home() {
             </Link>
           </div>
         </div>
+        <div className="container-kwy">
+          <PolicyAward />
+        </div>
       </section>
+
+      <BooksInProgress />
 
       {/* ---------- 언론 소개 ---------- */}
       {seoul && (
