@@ -10,6 +10,7 @@ import {
 import { getColumns, getVideos, getMedia } from "@/lib/content";
 import PageHero from "@/components/PageHero";
 import SectionTitle from "@/components/SectionTitle";
+import RecentResearchProjects from "@/components/RecentResearchProjects";
 import VideoEmbed from "@/components/VideoEmbed";
 import JsonLd from "@/components/JsonLd";
 import { insightsSchema, breadcrumbSchema, policyMediaSchema } from "@/lib/jsonld";
@@ -43,7 +44,7 @@ export default async function InsightsPage() {
       <PageHero
         kicker="Policy & Insight"
         title="정책·기고"
-        desc="정책 자문 활동과 내일신문 「경제시평」 연재 칼럼, 언론 인용, 학술지 편집 활동입니다. 모든 항목은 1차 출처를 함께 표기했습니다."
+        desc="연구용역과 정책 자문, 내일신문 「경제시평」 주요 기고, 언론 인용과 학술지 편집 활동을 소개합니다. 확인 가능한 공개 자료와 이력 정보를 함께 정리했습니다."
       />
 
       {/* 정책 활동 — 기관 · 역할 · 공개 근거 */}
@@ -110,6 +111,7 @@ export default async function InsightsPage() {
               </li>
             ))}
           </ul>
+          <RecentResearchProjects />
         </div>
       </section>
 
@@ -120,7 +122,7 @@ export default async function InsightsPage() {
             <SectionTitle
               kicker="Economic Insight"
               title="경제 인사이트"
-              desc="유경원 교수는 2020년부터 내일신문(석간) 「경제시평」에 매달 경제 칼럼을 연재하고 있으며, 서울경제 등 다른 매체에도 기고합니다. 제목을 누르면 원문으로 이동합니다."
+              desc="유경원 교수는 2020년 4월부터 현재까지 내일신문 「경제시평」에 매월 칼럼을 기고하고 있으며, 서울경제 등 다른 매체에도 기고합니다. 아래는 주요 기고 목록이며, 제목을 누르면 원문으로 이동합니다."
             />
             <ol className="grid gap-3 md:grid-cols-2">
               {columns.map((c) => (
