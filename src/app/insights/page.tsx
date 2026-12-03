@@ -55,6 +55,7 @@ export default async function InsightsPage() {
             title="정책 활동"
             desc="기관과 역할, 그리고 확인할 수 있는 공개 근거를 함께 적었습니다."
           />
+          <a href="#recent-research-projects" className="link -mt-6 mb-6 inline-flex min-h-11 items-center text-sm font-semibold">최근 연구용역 3건 보기 →</a>
 
           <ul className="ruled border-y border-slate-200">
             {policyActivities.map((a) => (

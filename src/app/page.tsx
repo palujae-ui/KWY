@@ -230,11 +230,14 @@ export default async function Home() {
       {/* ---------- 정책 활동 ---------- */}
       <section className="section-y border-b border-slate-200 bg-white" id="policy">
         <div className="container-kwy grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-16">
+          <div>
           <SectionTitle
             kicker="Policy"
             title="정책 활동"
             desc="가계금융 연구를 바탕으로 포용금융의 성과를 어떻게 평가하고, 신용평가를 어떻게 개선할지 정책 현장에서 논의하고 있습니다."
           />
+          <a href="#recent-research-projects" className="link -mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold">최근 연구용역 3건 보기 <Arrow /></a>
+          </div>
           <div>
             <ul className="ruled border-y border-slate-200">
               {policyActivities.map((a) => (
