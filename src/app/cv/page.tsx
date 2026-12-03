@@ -38,7 +38,7 @@ export default function CvPage() {
         <div className="cv-title-row"><div><h1>{cv.name} <span lang="en">{cv.nameEn}</span></h1><p className="cv-affiliation">{cv.affiliation}</p></div><p className="cv-updated">최종 업데이트<br /><time dateTime="2026-12-03">{cv.updated}</time></p></div>
         <div className="cv-contact"><a href={`mailto:${cv.email}`}>{cv.email}</a><a href="tel:+82222875039">{cv.phone}</a><a href="/">kwyoo.co</a></div>
         <div className="cv-fields"><strong>연구 분야</strong><ul>{cv.areas.map((area) => <li key={area}>{area}</li>)}</ul></div>
-        <div className="cv-actions no-print"><a className="cv-download" href="/files/cv/kyeongwon-yoo-cv-20261203-v5.pdf" type="application/pdf" download>CV 내려받기 (PDF)</a><PrintButton /></div>
+        <div className="cv-actions no-print"><a className="cv-download" href="/files/cv/kyeongwon-yoo-cv-20261203-v6.pdf" type="application/pdf" download>CV 내려받기 (PDF)</a><PrintButton /></div>
         <nav className="cv-nav no-print" aria-label="CV 항목 바로가기">{[["cv-career","경력·학력"],["cv-research","연구실적"],["cv-supervision","박사 지도"],["cv-policy","정책 자문"],["cv-academic","학술 활동"],["cv-projects","연구용역"],["cv-books","저서·집필"]].map(([id,label])=><a key={id} href={`#${id}`}>{label}</a>)}</nav>
       </header>
       <Section id="cv-career" title="경력과 학력"><h3 className="cv-subtitle">주요 경력</h3><Roles rows={cv.career.filter((c)=>c.primary)} /><h3 className="cv-subtitle">학력</h3><dl className="cv-rows">{cv.education.map((e)=><div key={e.ym}><dt>{e.ym}</dt><dd><strong>{e.school}</strong><span>{e.degree}</span>{"note" in e && <span>{e.note}</span>}</dd></div>)}</dl></Section>
@@ -49,7 +49,7 @@ export default function CvPage() {
       <Section id="cv-awards" title="수상과 감사패"><ul className="cv-awards">{cv.awards.map((a)=><li key={a.title+a.note}><strong>{a.title}{a.date && ` (${a.date})`}</strong><p>{a.note}</p></li>)}</ul></Section>
       <Section id="cv-projects" title="주요 용역과 연구 자문"><dl className="cv-rows">{cv.projects.map((p)=><div key={p.title}><dt>{p.year}</dt><dd><strong>{p.title}</strong><span>{p.org}, {p.role}</span></dd></div>)}</dl></Section>
       <Section id="cv-books" title="저서와 집필"><h3 className="cv-subtitle">발간 저서</h3>{cv.publications.filter((p)=>p.type==="저서").map((p)=><p key={p.id}><strong>{p.title}</strong><br />{p.detail}</p>)}<h3 className="cv-subtitle">집필 중</h3><ul className="cv-book-list">{cv.books.map((b)=><li key={b.title}>{b.title}</li>)}</ul><h3 className="cv-subtitle">기고</h3><p>{cv.columnHistory}</p></Section>
-      <footer className="cv-footer no-print"><a className="cv-download" href="/files/cv/kyeongwon-yoo-cv-20261203-v5.pdf" type="application/pdf" download>전체 CV 내려받기 (PDF)</a><a className="link" href="/">홈페이지로 돌아가기</a></footer>
+      <footer className="cv-footer no-print"><a className="cv-download" href="/files/cv/kyeongwon-yoo-cv-20261203-v6.pdf" type="application/pdf" download>전체 CV 내려받기 (PDF)</a><a className="link" href="/">홈페이지로 돌아가기</a></footer>
     </article>
   );
 }
