@@ -64,6 +64,13 @@ export default async function ProfilePage() {
         title="약력"
         desc="연구기관(KDI) · 중앙은행(한국은행) · 정책연구원(보험연구원) · 대학을 모두 거친 궤적입니다."
       />
+      <div className="border-b border-slate-200 bg-white">
+        <nav aria-label="경력 항목 바로가기" className="container-kwy flex flex-wrap gap-x-6 gap-y-1 py-3">
+          <a href="#current-activities" className="link inline-flex min-h-11 items-center text-sm font-semibold">현재 활동</a>
+          <a href="#past-activities" className="link inline-flex min-h-11 items-center text-sm font-semibold">종료 활동</a>
+          <a href="/cv/#cv-projects" className="link inline-flex min-h-11 items-center text-sm font-semibold">연구용역·자문 이력</a>
+        </nav>
+      </div>
 
       <section className="section-y border-b border-slate-200/80 bg-white">
         <div className="container-kwy">
@@ -149,11 +156,6 @@ export default async function ProfilePage() {
             title="경력"
             desc="상근 경력과 대외 활동을 구분하고, 정책·공공 활동과 학술 활동을 현재·종료로 나누어 정리했습니다."
           />
-          <nav aria-label="경력 항목 바로가기" className="-mt-4 mb-8 flex flex-wrap gap-x-6 gap-y-1">
-            <a href="#current-activities" className="link inline-flex min-h-11 items-center text-sm font-semibold">현재 활동</a>
-            <a href="#past-activities" className="link inline-flex min-h-11 items-center text-sm font-semibold">종료 활동</a>
-            <a href="/cv/#cv-projects" className="link inline-flex min-h-11 items-center text-sm font-semibold">연구용역·자문 이력</a>
-          </nav>
           <h3 className="mb-6 text-xl">주요 경력</h3>
           <ol className="relative pl-6 border-l-2 border-slate-200 space-y-6">
             {career.filter((c) => c.primary).map((c) => (
