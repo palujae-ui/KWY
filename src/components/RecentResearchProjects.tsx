@@ -11,7 +11,10 @@ export default function RecentResearchProjects() {
       <ul className="mt-6 grid gap-4 md:grid-cols-3">
         {projects.map((project) => (
           <li key={project.title} className="min-w-0 rounded-2xl border border-slate-200 bg-slate-50 p-5 md:p-6">
-            <p className="text-sm font-semibold text-blue-700">{project.org}</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-sm font-semibold text-blue-700">{project.org}</p>
+              {"status" in project && <span className="rounded-full border border-slate-300 bg-white px-2.5 py-0.5 text-xs font-semibold text-slate-700">{project.status}</span>}
+            </div>
             <h4 className="mt-3 text-lg leading-relaxed break-keep">{project.title}</h4>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">{project.topic}</p>
             <p className="mt-4 text-sm leading-relaxed text-slate-600"><span className="num">{project.year}</span><br />{project.role}</p>
