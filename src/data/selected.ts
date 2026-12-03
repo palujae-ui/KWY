@@ -53,13 +53,13 @@ export const selectedThemes: SelectedTheme[] = [
         ]
       },
       {
-        "title": "중·고령자가구의 은퇴 전후 자산보유 행태 분석",
-        "year": "2020",
-        "desc": "생애주기의 변화와 가계의 자산 보유를 연결한 연구.",
+        "title": "민간신용과 소득분배 관계에 대한 실증연구: 가계부채와 소득 불평등 관계를 중심으로",
+        "year": "2024",
+        "desc": "OECD 국가 패널과 한국의 시계열 자료로 가계부채와 소득 불평등의 관계를 분석한 최근 연구.",
         "links": [
           {
             "label": "저널·DOI",
-            "url": "https://doi.org/10.15790/cope.2020.16.4.001"
+            "url": "https://doi.org/10.29143/KUIFG.2024.10.2.49"
           }
         ],
         "related": true
