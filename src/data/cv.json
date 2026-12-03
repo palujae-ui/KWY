@@ -18,7 +18,7 @@
       "ym": "2003.08",
       "school": "Michigan State University",
       "degree": "경제학 박사",
-      "note": "Rotary Ambassadorial scholarship"
+      "note": "Rotary Ambassadorial scholarship (1998.08)"
     },
     {
       "ym": "1992.02",
@@ -214,6 +214,13 @@
       "to": "2011.11",
       "primary": false,
       "from": "2009.09"
+    },
+    {
+      "org": "국무조정실",
+      "role": "국정과제 평가지원단 평가위원",
+      "from": "2014",
+      "to": "2015",
+      "primary": false
     }
   ],
   "policyOrgs": [
@@ -229,7 +236,8 @@
     "한국자산관리공사",
     "금융위원회",
     "신용보증재단중앙회",
-    "한국자산관리공사"
+    "한국자산관리공사",
+    "국무조정실"
   ],
   "publications": [
     {
@@ -1425,27 +1433,56 @@
     {
       "date": "2026.09.14",
       "title": "서민금융진흥원 창립 10주년 감사패",
-      "note": "서민금융 정책 자문과 전문성 강화에 기여"
+      "note": "서민금융 정책 자문과 전문성 강화에 기여",
+      "featuredOnProfile": true
     },
     {
       "date": "2025",
       "title": "한국소비자정책교육학회 최우수논문상",
-      "note": "디지털 금융 확산의 영향과 디지털 금융소외 원인 분석 (2024년 논문)"
+      "note": "디지털 금융 확산의 영향과 디지털 금융소외 원인 분석 (2024년 논문)",
+      "featuredOnProfile": true
     },
     {
       "date": "2025.04.19",
       "title": "한국소비자학회 우수논문상",
-      "note": "가계부채 규제가 금융 안정성과 소득분배에 미치는 영향 (2024년 논문)"
+      "note": "가계부채 규제가 금융 안정성과 소득분배에 미치는 영향 (2024년 논문)",
+      "featuredOnProfile": true
     },
     {
       "date": "2024",
       "title": "한국FP학회 우수논문상",
-      "note": "위험회피도와 금리민감도가 금융소비자의 의사결정에 미치는 영향 (2024년 논문)"
+      "note": "위험회피도와 금리민감도가 금융소비자의 의사결정에 미치는 영향 (2024년 논문)",
+      "featuredOnProfile": true
     },
     {
       "date": "2023",
       "title": "한국소비자정책교육학회 우수논문상",
-      "note": "은행 지점망 축소의 영향과 금융소외 발생 원인에 관한 실증연구 (2022년 논문)"
+      "note": "은행 지점망 축소의 영향과 금융소외 발생 원인에 관한 실증연구 (2022년 논문)",
+      "featuredOnProfile": false
+    },
+    {
+      "date": "2009.02",
+      "title": "보험연구원 최우수직원 표창",
+      "note": "",
+      "featuredOnProfile": false
+    },
+    {
+      "date": "2001.05",
+      "title": "Award for the Best Research Paper of Red Cedar Conference",
+      "note": "Michigan State University",
+      "featuredOnProfile": true
+    },
+    {
+      "date": "1996.12",
+      "title": "한국개발연구원(KDI) 올해의 연구원 표창",
+      "note": "",
+      "featuredOnProfile": true
+    },
+    {
+      "date": "1991.10",
+      "title": "한국산업은행 제3회 대학(원)생 현상논문공모 최우수상",
+      "note": "",
+      "featuredOnProfile": false
     }
   ],
   "projects": [
@@ -1577,5 +1614,53 @@
       "title": "개발재원으로서 한국 공적개발원조와 해외직접투자의 역할 수행에 관한 연구"
     }
   ],
-  "columnHistory": "내일신문 「경제시평」, 2020년 4월부터 현재까지 매월 기고"
+  "columnHistory": "내일신문 「경제시평」, 2020년 4월부터 현재까지 매월 기고",
+  "pastResearch": [
+    {
+      "publicationId": 100003,
+      "year": "2016",
+      "org": "예금보험공사 용역보고서, 한국금융연구원",
+      "role": "공동연구",
+      "topic": "파산재단 채무자의 채무조정제도 개선 방안을 다뤘습니다.",
+      "source": "https://sbe.smu.ac.kr/sbe/info/faculty01.do?empNo=10126915&mode=view",
+      "title": "케이알앤씨 및 파산재단 채무자 채무조정제도 개선안 연구"
+    },
+    {
+      "publicationId": 100007,
+      "year": "2014",
+      "org": "휴면예금관리재단 용역보고서, 한국금융연구원",
+      "role": "공동연구",
+      "topic": "미소금융제도의 운영과 발전 방안을 다뤘습니다.",
+      "source": "https://sbe.smu.ac.kr/sbe/info/faculty01.do?empNo=10126915&mode=view",
+      "title": "미소금융제도의 발전방안"
+    },
+    {
+      "publicationId": 100008,
+      "year": "2013",
+      "org": "국회예산정책처",
+      "role": "공동연구",
+      "topic": "구조적 요인과 가계부채를 중심으로 소득불평등의 원인과 정책 대응을 살폈습니다.",
+      "source": "https://www.nabo.go.kr/board/file/down.do?fid=11679",
+      "title": "가계부문의 소득불평등 완화를 위한 정책방안 연구"
+    },
+    {
+      "publicationId": 100011,
+      "year": "2012",
+      "org": "경제·인문사회연구회",
+      "role": "외부연구참여자",
+      "topic": "가계자산의 양극화를 완화하기 위한 정책 방안을 다뤘습니다.",
+      "source": "https://www.nkis.re.kr/subject_view1.do?eoSeq=0&otpId=NRCS00016219&otpSeq=0",
+      "title": "가계자산의 양극화 해소방안 연구"
+    },
+    {
+      "publicationId": 100013,
+      "year": "2011",
+      "org": "한국개발연구원(KDI), Knowledge Sharing Program",
+      "role": "금융정책 부문 소액보험 분야 집필",
+      "topic": "2010–2011년 캄보디아 KSP에서 소액보험 발전 전략을 연구했습니다.",
+      "source": "https://www.ksp.go.kr/api/file/download/16219?downloadFilename=Policy+Agenda+for+Cambodia+in+Growth%2C+Finance%2C+Industry+and+Trade_1.pdf",
+      "title": "Policy Agenda for Cambodia in Growth, Finance, Industry and Trade"
+    }
+  ],
+  "pastResearchNote": "연도는 보고서 발간연도이며, 연구실적에 수록된 보고서 중 주요 정책연구를 골랐습니다."
 }

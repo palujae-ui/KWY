@@ -113,6 +113,7 @@ export default async function InsightsPage() {
             ))}
           </ul>
           <RecentResearchProjects />
+          <a href="/profile/#past-research" className="link mt-6 inline-flex min-h-11 items-center text-sm font-semibold">채무조정·미소금융·개발금융 등 이전 주요 정책연구 보기</a>
         </div>
       </section>
 
