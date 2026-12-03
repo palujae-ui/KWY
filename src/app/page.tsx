@@ -10,6 +10,7 @@ import SectionTitle from "@/components/SectionTitle";
 import Portrait from "@/components/Portrait";
 import Faq from "@/components/Faq";
 import PolicyAward from "@/components/PolicyAward";
+import RecentResearchProjects from "@/components/RecentResearchProjects";
 import BooksInProgress from "@/components/BooksInProgress";
 import JsonLd from "@/components/JsonLd";
 import { buildHomeFaq } from "@/data/faq";
@@ -275,6 +276,7 @@ export default async function Home() {
           </div>
         </div>
         <div className="container-kwy">
+          <RecentResearchProjects />
           <PolicyAward />
         </div>
       </section>
