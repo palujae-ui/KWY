@@ -17,7 +17,8 @@
     {
       "ym": "2003.08",
       "school": "Michigan State University",
-      "degree": "경제학 박사"
+      "degree": "경제학 박사",
+      "note": "Rotary International Ambassadorial Scholarship 수혜로 유학"
     },
     {
       "ym": "1992.02",
@@ -1448,6 +1449,18 @@
   ],
   "projects": [
     {
+      "year": "2026.07–2026.12",
+      "org": "신용회복위원회",
+      "title": "금융기본권 확립에 필요한 채무자 유형화 및 데이터 실증분석",
+      "role": "연구책임자"
+    },
+    {
+      "year": "2026.03–2026.10",
+      "org": "서민금융진흥원",
+      "title": "서민금융 정책상품의 경제적 성과 분석",
+      "role": "연구책임자"
+    },
+    {
       "year": "2026.03 - 2026.12",
       "org": "한국금융연구원",
       "title": "상생금융지수 지표설계·체감도 조사",
@@ -1528,12 +1541,7 @@
       "audience": "정책평가 실무서"
     }
   ],
-  "column": {
-    "title": "성실 상환자에게 도움 안된 정책서민금융",
-    "outlet": "내일신문 경제시평",
-    "date": "2026.12.02",
-    "url": "https://www.naeil.com/news/read/610842"
-  },
+  "column": "내일신문 「경제시평」, 2020년 4월부터 현재까지 매월 기고",
   "doctoralSupervision": [
     {
       "name": "정지수",
