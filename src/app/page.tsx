@@ -73,13 +73,22 @@ export default async function Home() {
               {staticProfile.heroLede}
             </p>
 
-            <Link
-              href="#books-in-progress"
-              className="link mt-4 inline-flex min-h-11 items-center gap-2 text-base font-semibold"
-            >
-              집필 중인 책·공개 견본 보기
-              <Arrow />
-            </Link>
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
+              <Link
+                href="#recent-research-projects"
+                className="link inline-flex min-h-11 items-center gap-2 text-base font-semibold"
+              >
+                최근 연구용역 보기
+                <Arrow />
+              </Link>
+              <Link
+                href="#books-in-progress"
+                className="link inline-flex min-h-11 items-center gap-2 text-base font-semibold"
+              >
+                집필 중인 책·공개 견본 보기
+                <Arrow />
+              </Link>
+            </div>
 
             <div className="mt-8 flex items-baseline gap-3 flex-wrap">
               <span className="font-serif text-xl font-semibold text-slate-900">{profile.nameKo}</span>
