@@ -168,12 +168,19 @@ export default async function ProfilePage() {
                 >
                   {profile.contact.email}
                 </a>
+                <p className="text-sm text-slate-500 mt-2">이메일은 바로 확인할 수 있습니다.</p>
               </dd>
             </div>
             <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 shadow-xs hover:border-blue-200 transition-all">
               <dt className="text-xs font-mono font-bold text-blue-600 uppercase tracking-wider mb-2">Phone</dt>
               <dd className="num font-semibold text-slate-900 text-base">
-                {profile.contact.phone}
+                <a href="tel:+82222875039" className="inline-flex items-center min-h-11 md:min-h-0 hover:text-blue-600">{profile.contact.phone}</a>
+              </dd>
+              <dd className="text-sm text-slate-500 mt-2">
+                <p>연구실 부재 시 경제금융학부 사무실</p>
+                <a href="tel:+82222875052" className="inline-flex items-center min-h-11 hover:text-blue-600">02-2287-5052</a>
+                <span className="mx-1">/</span>
+                <a href="tel:+82222875258" className="inline-flex items-center min-h-11 hover:text-blue-600">02-2287-5258</a>
               </dd>
             </div>
             <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 shadow-xs hover:border-blue-200 transition-all">
