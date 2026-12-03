@@ -79,7 +79,8 @@
       "role": "상생금융지수 지표설계·체감도 조사 연구 자문",
       "to": "2026.12",
       "primary": false,
-      "from": "2026.03"
+      "from": "2026.03",
+      "cvSection": "projects"
     },
     {
       "org": "금융위원회",
@@ -1453,21 +1454,24 @@
       "org": "한국국제협력단(KOICA)",
       "title": "무상원조 기반 혼합금융 활성화 및 성과측정 방안 연구",
       "role": "연구책임자",
-      "featuredOnHome": true
+      "featuredOnHome": true,
+      "topic": "혼합금융과 개발재원 성과측정"
     },
     {
       "year": "2026.07–2026.12",
       "org": "신용회복위원회",
       "title": "금융기본권 확립에 필요한 채무자 유형화 및 데이터 실증분석",
       "role": "연구책임자",
-      "featuredOnHome": true
+      "featuredOnHome": true,
+      "topic": "채무자 유형화와 실증분석"
     },
     {
       "year": "2026.03–2026.10",
       "org": "서민금융진흥원",
       "title": "서민금융 정책상품의 경제적 성과 분석",
       "role": "연구책임자",
-      "featuredOnHome": true
+      "featuredOnHome": true,
+      "topic": "정책상품의 경제적 성과평가"
     },
     {
       "year": "2026.03–2026.12",
