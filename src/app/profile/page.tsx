@@ -15,7 +15,7 @@ import type { CareerItem } from "@/data/career";
 export const metadata: Metadata = {
   title: "약력",
   description:
-    "가계금융, 포용금융·개발금융, 정책평가를 연구하는 유경원 교수의 학력·경력·정책 활동. 한국개발연구원(KDI), 한국은행, 보험연구원을 거쳐 상명대학교 경제금융학부 재직.",
+    "가계금융, 포용금융·개발금융, 정책평가를 연구하는 유경원 교수의 학력·경력·수상·정책연구 활동. 한국개발연구원(KDI), 한국은행, 보험연구원을 거쳐 상명대학교 경제금융학부 재직.",
   alternates: { canonical: "/profile/", types: { "application/rss+xml": "/rss.xml" } },
   openGraph: { ...baseOpenGraph, url: "/profile/" },
 };
@@ -68,6 +68,8 @@ export default async function ProfilePage() {
         <nav aria-label="경력 항목 바로가기" className="container-kwy flex flex-wrap gap-x-6 gap-y-1 py-3">
           <a href="#current-activities" className="link inline-flex min-h-11 items-center text-sm font-semibold">현재 활동</a>
           <a href="#past-activities" className="link inline-flex min-h-11 items-center text-sm font-semibold">종료 활동</a>
+          <a href="#selected-awards" className="link inline-flex min-h-11 items-center text-sm font-semibold">주요 수상</a>
+          <a href="#past-research" className="link inline-flex min-h-11 items-center text-sm font-semibold">주요 정책연구</a>
           <a href="/cv/#cv-projects" className="link inline-flex min-h-11 items-center text-sm font-semibold">연구용역·자문 이력</a>
         </nav>
       </div>
@@ -148,6 +150,22 @@ export default async function ProfilePage() {
         </div>
       </section>
 
+      <section id="selected-awards" className="section-y scroll-mt-24 border-b border-slate-200/80">
+        <div className="container-kwy">
+          <SectionTitle kicker="Honors" title="주요 수상" />
+          <ul className="grid gap-x-10 md:grid-cols-2">
+            {cv.awards.filter((a) => a.featuredOnProfile).map((a) => (
+              <li key={a.title} className="min-w-0 border-t border-slate-200 py-5">
+                <p className="num text-sm text-slate-500">{a.date}</p>
+                <h3 className="mt-2 text-lg leading-relaxed">{a.title}</h3>
+                {a.note && <p className="mt-2 text-sm leading-relaxed text-slate-600">{a.note}</p>}
+              </li>
+            ))}
+          </ul>
+          <a href="/cv/#cv-awards" className="link mt-4 inline-flex min-h-11 items-center text-sm font-semibold">전체 수상 이력 보기</a>
+        </div>
+      </section>
+
       {/* 경력 타임라인 */}
       <section className="section-y border-b border-slate-200/80">
         <div className="container-kwy">
@@ -193,6 +211,24 @@ export default async function ProfilePage() {
               <ActivityList rows={group.rows.filter((c) => !cv.policyOrgs.includes(c.org))} />
             </section>
           ))}
+        </div>
+      </section>
+
+      <section id="past-research" className="section-y scroll-mt-24 border-b border-slate-200/80 bg-white">
+        <div className="container-kwy">
+          <SectionTitle kicker="Policy Research" title="주요 정책연구 경험" desc="가계의 자산과 불평등, 채무조정과 미소금융, 개발도상국의 금융제도를 연구해 왔습니다." />
+          <p className="mb-6 text-sm leading-relaxed text-slate-500">{cv.pastResearchNote}</p>
+          <ul className="grid gap-x-10 md:grid-cols-2">
+            {cv.pastResearch.map((p) => (
+              <li key={p.publicationId} className="min-w-0 border-t border-slate-200 py-6">
+                <p className="num text-sm text-slate-500">{p.year}</p>
+                <h3 className="mt-2 text-lg leading-relaxed">{p.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{p.org} · {p.role}</p>
+                <p className="mt-3 text-base leading-relaxed text-slate-700">{p.topic}</p>
+              </li>
+            ))}
+          </ul>
+          <a href="/cv/#cv-projects" className="link mt-4 inline-flex min-h-11 items-center text-sm font-semibold">최근 연구용역과 전체 CV 보기</a>
         </div>
       </section>
 
