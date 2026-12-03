@@ -5,7 +5,7 @@ export default function RecentResearchProjects() {
   const projects = cv.projects.filter((project) => project.featuredOnHome);
 
   return (
-    <section className="mt-12 mb-10" aria-labelledby="recent-projects-heading">
+    <section id="recent-research-projects" className="mt-12 mb-10 scroll-mt-24" aria-labelledby="recent-projects-heading">
       <h3 id="recent-projects-heading" className="text-xl md:text-2xl">최근 연구용역</h3>
       <p className="mt-3 text-base leading-relaxed text-slate-600">최근 연구책임자로 맡은 과제입니다.</p>
       <ul className="mt-6 grid gap-4 md:grid-cols-3">
@@ -13,6 +13,7 @@ export default function RecentResearchProjects() {
           <li key={project.title} className="min-w-0 rounded-2xl border border-slate-200 bg-slate-50 p-5 md:p-6">
             <p className="text-sm font-semibold text-blue-700">{project.org}</p>
             <h4 className="mt-3 text-lg leading-relaxed break-keep">{project.title}</h4>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">{project.topic}</p>
             <p className="mt-4 text-sm leading-relaxed text-slate-600"><span className="num">{project.year}</span><br />{project.role}</p>
           </li>
         ))}
