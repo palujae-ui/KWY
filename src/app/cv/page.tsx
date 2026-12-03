@@ -48,7 +48,7 @@ export default function CvPage() {
       <Section id="cv-academic" title="학회·학술지 활동"><Roles rows={academic} /></Section>
       <Section id="cv-awards" title="수상과 감사패"><ul className="cv-awards">{cv.awards.map((a)=><li key={a.title+a.note}><strong>{a.title}{a.date && ` (${a.date})`}</strong><p>{a.note}</p></li>)}</ul></Section>
       <Section id="cv-projects" title="주요 용역과 연구 자문"><dl className="cv-rows">{cv.projects.map((p)=><div key={p.title}><dt>{p.year}</dt><dd><strong>{p.title}</strong><span>{p.org}, {p.role}</span></dd></div>)}</dl></Section>
-      <Section id="cv-books" title="저서와 집필"><h3 className="cv-subtitle">발간 저서</h3>{cv.publications.filter((p)=>p.type==="저서").map((p)=><p key={p.id}><strong>{p.title}</strong><br />{p.detail}</p>)}<h3 className="cv-subtitle">집필 중</h3><ul className="cv-book-list">{cv.books.map((b)=><li key={b.title}>{b.title}</li>)}</ul><h3 className="cv-subtitle">기고</h3><p>{cv.column}</p></Section>
+      <Section id="cv-books" title="저서와 집필"><h3 className="cv-subtitle">발간 저서</h3>{cv.publications.filter((p)=>p.type==="저서").map((p)=><p key={p.id}><strong>{p.title}</strong><br />{p.detail}</p>)}<h3 className="cv-subtitle">집필 중</h3><ul className="cv-book-list">{cv.books.map((b)=><li key={b.title}>{b.title}</li>)}</ul><h3 className="cv-subtitle">기고</h3><p>{cv.columnHistory}</p></Section>
       <footer className="cv-footer no-print"><a className="cv-download" href="/files/cv/kyeongwon-yoo-cv-20261203-v5.pdf" type="application/pdf" download>전체 CV 내려받기 (PDF)</a><a className="link" href="/">홈페이지로 돌아가기</a></footer>
     </article>
   );
