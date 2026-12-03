@@ -9,6 +9,8 @@ import { buildFaq } from "@/data/faq";
 import { profilePageSchema, faqSchema, breadcrumbSchema } from "@/lib/jsonld";
 import PageHero from "@/components/PageHero";
 import SectionTitle from "@/components/SectionTitle";
+import cv from "@/data/cv.json";
+import type { CareerItem } from "@/data/career";
 
 export const metadata: Metadata = {
   title: "약력",
@@ -19,6 +21,20 @@ export const metadata: Metadata = {
 };
 
 export const revalidate = 10;
+
+function ActivityList({ rows }: { rows: CareerItem[] }) {
+  return (
+    <ul className="grid gap-x-8 md:grid-cols-2">
+      {rows.map((c) => (
+        <li key={`${c.org}-${c.role}-${c.from}`} className="border-t border-slate-200 py-4">
+          <p className="num text-sm text-slate-500">{c.from}–{c.to ?? "현재"}</p>
+          <p className="mt-1 font-semibold text-slate-900">{c.org}</p>
+          <p className="mt-1 text-sm leading-relaxed text-slate-600">{c.role}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default async function ProfilePage() {
   const [education, career, profile, publications] = await Promise.all([
@@ -32,6 +48,15 @@ export default async function ProfilePage() {
     publications.length,
     publications.filter((p) => p.type === "해외저널").length
   );
+  const appointments = career.filter((c) => !c.primary);
+  const current = appointments.filter((c) => c.to === null);
+  const past = appointments.filter((c) => c.to !== null).sort((a, b) =>
+    (b.to ?? "").localeCompare(a.to ?? "") || b.from.localeCompare(a.from)
+  );
+  const activityGroups = [
+    { id: "current-activities", title: "현재 활동", rows: current },
+    { id: "past-activities", title: "종료 활동", rows: past },
+  ];
   return (
     <>
       <PageHero
@@ -122,10 +147,16 @@ export default async function ProfilePage() {
           <SectionTitle
             kicker="Appointments"
             title="경력"
-            desc="상근 재직 기관은 강조 표식으로, 위원·편집위원직은 일반 표식으로 구분했습니다."
+            desc="상근 경력과 대외 활동을 구분하고, 정책·공공 활동과 학술 활동을 현재·종료로 나누어 정리했습니다."
           />
+          <nav aria-label="경력 항목 바로가기" className="-mt-4 mb-8 flex flex-wrap gap-x-6 gap-y-1">
+            <a href="#current-activities" className="link inline-flex min-h-11 items-center text-sm font-semibold">현재 활동</a>
+            <a href="#past-activities" className="link inline-flex min-h-11 items-center text-sm font-semibold">종료 활동</a>
+            <a href="/cv/#cv-projects" className="link inline-flex min-h-11 items-center text-sm font-semibold">연구용역·자문 이력</a>
+          </nav>
+          <h3 className="mb-6 text-xl">주요 경력</h3>
           <ol className="relative pl-6 border-l-2 border-slate-200 space-y-6">
-            {career.map((c) => (
+            {career.filter((c) => c.primary).map((c) => (
               <li key={`${c.org}-${c.from}`} className="relative pl-4">
                 <span
                   className={`absolute -left-[31px] top-1.5 w-4 h-4 rounded-full border-2 border-white shadow-xs ${
@@ -151,6 +182,15 @@ export default async function ProfilePage() {
               </li>
             ))}
           </ol>
+          {activityGroups.map((group) => (
+            <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`} className="mt-12 scroll-mt-24">
+              <h3 id={`${group.id}-heading`} className="border-b-2 border-slate-800 pb-3 text-2xl">{group.title}</h3>
+              <h4 className="mb-4 mt-6 text-lg">정책·공공 활동{group.id === "past-activities" && " 및 연구 자문"}</h4>
+              <ActivityList rows={group.rows.filter((c) => cv.policyOrgs.includes(c.org))} />
+              <h4 className="mb-4 mt-8 text-lg">학회·학술지 활동</h4>
+              <ActivityList rows={group.rows.filter((c) => !cv.policyOrgs.includes(c.org))} />
+            </section>
+          ))}
         </div>
       </section>
 
