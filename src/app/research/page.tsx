@@ -33,7 +33,7 @@ export default async function ResearchPage() {
         <div className="container-kwy">
           <aside
             aria-label="게재 확정 논문"
-            className="mb-12 grid gap-2 md:grid-cols-[140px_minmax(0,1fr)] md:gap-8 bg-white border border-slate-200 px-6 py-5"
+            className="mb-3 grid gap-2 md:grid-cols-[140px_minmax(0,1fr)] md:gap-8 bg-white border border-slate-200 px-6 py-5"
           >
             <p className="text-xs font-semibold tracking-[0.14em] text-blue-600 md:pt-1">{forthcoming.status}</p>
             <div>
@@ -45,6 +45,12 @@ export default async function ResearchPage() {
               </p>
             </div>
           </aside>
+          <div className="mb-8 flex flex-wrap items-center gap-x-6">
+            <a href="/insights/#presentations" className="link inline-flex min-h-11 items-center text-base font-semibold">
+              주요 정책·학술 발표 보기 →
+            </a>
+            <span className="text-sm leading-relaxed text-slate-600">소상공인 채무조정과 신용회복 · 정책서민금융 성과분석</span>
+          </div>
           <ResearchList publications={publications} />
         </div>
       </section>

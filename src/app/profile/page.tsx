@@ -70,18 +70,26 @@ export default async function ProfilePage() {
       />
       <div className="border-b border-slate-200 bg-white">
         <nav aria-label="경력 항목 바로가기" className="container-kwy flex flex-wrap gap-x-6 gap-y-1 py-3">
+          <a href="#recent-advisory" className="link inline-flex min-h-11 items-center text-sm font-semibold">최근 정책 자문</a>
           <a href="#current-activities" className="link inline-flex min-h-11 items-center text-sm font-semibold">현재 활동</a>
           <a href="#past-activities" className="link inline-flex min-h-11 items-center text-sm font-semibold">종료 활동</a>
           <a href="#research-appointment" className="link inline-flex min-h-11 items-center text-sm font-semibold">객원연구위원 선정</a>
           <a href="/insights/#presentations" className="link inline-flex min-h-11 items-center text-sm font-semibold">주요 발표</a>
           <a href="#selected-awards" className="link inline-flex min-h-11 items-center text-sm font-semibold">주요 수상</a>
           <a href="#past-research" className="link inline-flex min-h-11 items-center text-sm font-semibold">주요 정책연구</a>
-          <a href="/cv/#cv-projects" className="link inline-flex min-h-11 items-center text-sm font-semibold">연구용역·자문 이력</a>
+          <a href="/cv/#cv-projects" className="link inline-flex min-h-11 items-center text-sm font-semibold">연구용역 이력</a>
         </nav>
       </div>
 
       <section className="section-y border-b border-slate-200/80 bg-white">
         <div className="container-kwy">
+          <section id="recent-advisory" aria-labelledby="recent-advisory-heading" className="mb-12 scroll-mt-24">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-x-5">
+              <h2 id="recent-advisory-heading" className="text-2xl">최근 정책 자문</h2>
+              <a href="/insights/#seoul-advisory" className="link inline-flex min-h-11 items-center text-sm font-semibold">자문 내용 보기 →</a>
+            </div>
+            <ActivityList rows={cv.pastService.filter((item) => item.group === "recent")} />
+          </section>
           <SectionTitle kicker="Research" title="연구 분야" desc="가계금융을 중심으로 세 분야의 연구를 이어 왔습니다." />
           <div className="grid gap-8 md:grid-cols-3">
             {staticProfile.researchAreas.map((area) => (
@@ -203,11 +211,10 @@ export default async function ProfilePage() {
               <h4 className="mb-4 mt-6 text-lg">정책·공공 활동{group.id === "past-activities" && " 및 연구 자문"}</h4>
               <ActivityList rows={group.id === "past-activities"
                 ? [
-                    ...cv.pastService.map((item) => ({ ...item, end: item.sortDate })),
+                    ...cv.pastService.filter((item) => item.group !== "recent").map((item) => ({ ...item, end: item.sortDate })),
                     ...group.rows.filter((c) => cv.policyOrgs.includes(c.org)).map((c) => ({ ...c, end: c.to ?? "" })),
                   ].sort((a, b) => b.end.localeCompare(a.end))
                 : group.rows.filter((c) => cv.policyOrgs.includes(c.org))} />
-              {group.id === "past-activities" && <a className="link mt-3 inline-flex min-h-11 items-center text-sm font-semibold" href="/insights/#seoul-advisory">주거·소비 정책 자문 보기</a>}
               <h4 className="mb-4 mt-8 text-lg">학회·학술지 활동</h4>
               <ActivityList rows={group.rows.filter((c) => !cv.policyOrgs.includes(c.org))} />
             </section>
