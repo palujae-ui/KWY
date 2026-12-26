@@ -34,6 +34,15 @@ export default async function InsightsPage() {
     getMedia(),
   ]);
 
+  // 홈에서는 정책 활동으로 요약하고, 이 페이지에서는 같은 발제를 발표 목록에 한 번만 싣는다.
+  const talks = cv.presentations.map((talk) => ({
+    ...talk,
+    activity: talk.date === "2026.09.10" && talk.role === "발제"
+      ? policyActivities.find((a) => a.org === "국회" && a.title === "금융기본권 정책토론회")
+      : undefined,
+  }));
+  const activities = policyActivities.filter((a) => !talks.some((talk) => talk.activity === a));
+
   // 관리자(DB) 칼럼 + 코드에만 있는 타 매체 기고. URL 로 중복 제거하고 최신순 정렬.
   const seen = new Set(dbColumns.map((c) => c.url).filter(Boolean));
   const columns = [
@@ -45,7 +54,7 @@ export default async function InsightsPage() {
       <PageHero
         kicker="Policy & Insight"
         title="정책·기고"
-        desc="연구용역과 정책 자문, 내일신문 「경제시평」 주요 기고, 언론 인용과 학술지 편집 활동을 소개합니다. 확인 가능한 공개 자료와 이력 정보를 함께 정리했습니다."
+        desc="연구용역과 정책 자문, 주요 정책·학술 발표, 내일신문 「경제시평」 기고와 언론 인용, 학술지 편집 활동을 소개합니다."
       />
 
       {/* 정책 활동 — 기관 · 역할 · 공개 근거 */}
@@ -63,7 +72,7 @@ export default async function InsightsPage() {
           </nav>
 
           <ul className="ruled border-y border-slate-200">
-            {policyActivities.map((a) => (
+            {activities.map((a) => (
               <li key={a.title} className="py-8 grid gap-4 md:grid-cols-[200px_minmax(0,1fr)] md:gap-10">
                 <div>
                   <p className="font-serif text-lg font-semibold text-slate-900">{a.org}</p>
@@ -121,11 +130,21 @@ export default async function InsightsPage() {
           <section id="presentations" className="mt-12 scroll-mt-24" aria-labelledby="presentations-heading">
             <h3 id="presentations-heading" className="text-xl md:text-2xl">주요 정책·학술 발표</h3>
             <ul className="mt-6 grid gap-x-10 md:grid-cols-2">
-              {cv.presentations.map((talk) => (
+              {talks.map((talk) => (
                 <li key={talk.title} className="border-t border-slate-300 py-5">
                   <p className="text-sm font-semibold leading-relaxed text-blue-700">{talk.date} · {talk.role}</p>
                   <h4 className="mt-2 text-lg leading-relaxed">{talk.title}</h4>
                   <p className="mt-2 text-base leading-relaxed text-slate-700">{talk.event}{talk.venue && ` (${talk.venue})`}</p>
+                  {talk.activity && (
+                    <>
+                      <p className="mt-3 text-sm leading-relaxed text-slate-600">{talk.activity.summary}</p>
+                      {talk.activity.sources.map((source) => source.url && (
+                        <a key={source.url} href={source.url} className="link mt-1 inline-flex min-h-11 items-center text-sm font-semibold" target="_blank" rel="noreferrer">
+                          {source.label} ↗
+                        </a>
+                      ))}
+                    </>
+                  )}
                 </li>
               ))}
             </ul>
