@@ -74,22 +74,18 @@ export default async function Home() {
               {staticProfile.heroLede}
             </p>
 
-            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
-              <Link
-                href="#recent-research-projects"
-                className="link inline-flex min-h-11 items-center gap-2 text-base font-semibold"
-              >
-                최근 연구용역 보기
-                <Arrow />
+            <nav aria-label="주요 자료 바로가기" className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 md:gap-x-6">
+              <Link href="#recent-research-projects" className="link inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold md:text-base">
+                최근 연구용역<span className="hidden sm:inline-flex"><Arrow /></span>
               </Link>
-              <Link
-                href="#books-in-progress"
-                className="link inline-flex min-h-11 items-center gap-2 text-base font-semibold"
-              >
-                집필 중인 책·공개 견본 보기
-                <Arrow />
+              <a href="/insights/#seoul-advisory" className="link inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold md:text-base">
+                최근 정책 자문<span className="hidden sm:inline-flex"><Arrow /></span>
+              </a>
+              <Link href="#books-in-progress" className="link inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold md:text-base">
+                <span className="sm:hidden">책·견본</span><span className="hidden sm:inline">집필 중인 책·공개 견본</span>
+                <span className="hidden sm:inline-flex"><Arrow /></span>
               </Link>
-            </div>
+            </nav>
 
             <Link href="/profile/#research-appointment" className="mt-4 inline-flex flex-wrap items-baseline gap-x-2 gap-y-1 border-l-2 border-blue-600 pl-3 text-sm leading-relaxed text-slate-700 hover:underline">
               <span className="font-semibold text-blue-700">예금보험공사 {cv.researchAppointment.role}</span>
@@ -295,6 +291,9 @@ export default async function Home() {
         </div>
         <div className="container-kwy">
           <RecentResearchProjects />
+          <a href="/insights/#seoul-advisory" className="link inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
+            서울시·SH 및 서울연구원 정책 자문 보기 <Arrow />
+          </a>
           <PolicyAward />
         </div>
       </section>
