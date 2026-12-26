@@ -77,7 +77,14 @@ export async function getColumns(): Promise<Column[]> {
       .select("title, outlet, date, url")
       .order("sort_order", { ascending: true });
     if (error || !data || data.length === 0) return fallbackColumns;
-    return data as Column[];
+    // 예전 관리 화면에서 등록한 내일신문 인쇄 주소도 일반 기사로 연결한다.
+    return (data as Column[]).map((column) => ({
+      ...column,
+      url: column.url?.replace(
+        /^https?:\/\/(?:www\.)?naeil\.com\/news\/printP\/(\d+)\/?$/,
+        "https://www.naeil.com/news/read/$1",
+      ),
+    }));
   } catch {
     return fallbackColumns;
   }
