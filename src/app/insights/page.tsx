@@ -214,7 +214,7 @@ export default async function InsightsPage() {
       )}
 
       {/* 연구기관 기고 — 하나금융연구소 논단 */}
-      <section className="section-y border-b border-slate-200/80">
+      <section id="institutional-essays" className="scroll-mt-20 section-y border-b border-slate-200/80">
         <div className="container-kwy">
           <SectionTitle
             kicker="Institutional Essays"
@@ -223,26 +223,22 @@ export default async function InsightsPage() {
           />
           <ol className="grid gap-3 md:grid-cols-2">
             {instituteEssays.map((e) => (
-              <li key={e.url}>
-                <a
-                  href={e.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-start gap-4 bg-white rounded-2xl p-5 border border-slate-200/70 hover:border-blue-300 hover:bg-blue-50/40 transition-all h-full"
-                >
-                  <span className="num text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2.5 py-1 rounded-full shrink-0">
-                    {e.date.slice(0, 4)}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block font-bold text-base text-slate-900 leading-snug group-hover:text-blue-700 transition-colors">
-                      {e.title}
-                      <span className="text-blue-500"> ↗</span>
-                    </span>
-                    <span className="block text-xs font-medium text-slate-500 mt-1">
-                      {e.outlet} · <span className="num">{e.date}</span>
-                    </span>
-                  </span>
-                </a>
+              <li key={e.url} className="bg-white rounded-2xl border border-slate-200/70 hover:border-blue-300 transition-colors">
+                {e.summary ? (
+                  <details className="group p-5">
+                    <summary className="flex cursor-pointer items-start gap-4 list-none [&::-webkit-details-marker]:hidden">
+                      <EssayLabel essay={e} />
+                    </summary>
+                    <p className="mt-4 text-sm leading-relaxed text-slate-700">{e.summary}</p>
+                    <a href={e.url} className="link mt-1 inline-flex items-center min-h-11 text-sm" target="_blank" rel="noreferrer">
+                      하나금융연구소 게시 기록 ↗
+                    </a>
+                  </details>
+                ) : (
+                  <a href={e.url} target="_blank" rel="noreferrer" type="application/pdf" className="group flex items-start gap-4 p-5 h-full">
+                    <EssayLabel essay={e} />
+                  </a>
+                )}
               </li>
             ))}
           </ol>
@@ -420,6 +416,34 @@ export default async function InsightsPage() {
           ]),
         ]}
       />
+    </>
+  );
+}
+
+function EssayLabel({ essay }: { essay: (typeof instituteEssays)[number] }) {
+  return (
+    <>
+      <span className="num text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2.5 py-1 rounded-full shrink-0">
+        {essay.date.slice(0, 4)}
+      </span>
+      <span className="min-w-0">
+        <span className="block font-bold text-base text-slate-900 leading-snug group-hover:text-blue-700">
+          {essay.title}
+        </span>
+        <span className="block text-xs font-medium text-slate-500 mt-1">
+          {essay.outlet} · <span className="num">{essay.date}</span>
+        </span>
+        <span className="mt-2 block text-sm font-semibold text-blue-700">
+          {essay.summary ? (
+            <>
+              <span className="group-open:hidden">요지 보기 ↓</span>
+              <span className="hidden group-open:inline">요지 접기 ↑</span>
+            </>
+          ) : (
+            <>하나금융포커스 PDF · {essay.url.split("#page=")[1]}쪽부터 ↗</>
+          )}
+        </span>
+      </span>
     </>
   );
 }
