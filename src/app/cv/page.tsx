@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { baseOpenGraph } from "@/lib/site";
 import cv from "@/data/cv.json";
+import { PublicationLinks } from "@/components/PubRow";
 import PrintButton from "@/components/PrintButton";
 import "./cv.css";
 
@@ -72,7 +73,7 @@ export default function CvPage() {
         </dl>
       </Section>
       <Section id="cv-past-research" title="이전 주요 정책연구"><p className="cv-note">{cv.pastResearchNote}</p><dl className="cv-rows">{cv.pastResearch.map((p)=><div key={p.publicationId}><dt>{p.year}</dt><dd><strong>{p.title}</strong><span>{p.org}, {p.role}</span></dd></div>)}</dl></Section>
-      <Section id="cv-research" title="연구실적">{accepted.length > 0 && <h3 className="cv-subtitle">게재 확정 논문</h3>}<ol className="cv-publications">{accepted.map((p)=><li key={p.id}><strong>{p.title}</strong><p>{p.detail}</p></li>)}</ol>{groups.map((g)=><div key={g.title}><h3 className="cv-subtitle">{g.title} <span>({g.rows.length}편)</span></h3><ol className="cv-publications">{g.rows.map((p)=><li key={p.id}><strong lang={/^[A-Za-z]/.test(p.title)?"en":undefined}>{p.title}</strong><p>{p.detail}</p>{p.doi && <a className="cv-doi" href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer" aria-label={`${p.title} DOI 원문 페이지 (새 창)`}>논문 DOI ↗</a>}</li>)}</ol></div>)}</Section>
+      <Section id="cv-research" title="연구실적">{accepted.length > 0 && <h3 className="cv-subtitle">게재 확정 논문</h3>}<ol className="cv-publications">{accepted.map((p)=><li key={p.id}><strong>{p.title}</strong><p>{p.detail}</p></li>)}</ol>{groups.map((g)=><div key={g.title}><h3 className="cv-subtitle">{g.title} <span>({g.rows.length}편)</span></h3><ol className="cv-publications">{g.rows.map((p)=><li key={p.id}><strong lang={/^[A-Za-z]/.test(p.title)?"en":undefined}>{p.title}</strong><p>{p.detail}</p>{p.doi && <PublicationLinks title={p.title} doi={p.doi} cv />}</li>)}</ol></div>)}</Section>
       <Section id="cv-supervision" title="박사학위논문 지도"><dl className="cv-rows">{cv.doctoralSupervision.map((s)=><div key={s.name}><dt>{s.date}</dt><dd><strong>{s.name} · {s.degree} · {s.role}</strong><span>{s.title}</span></dd></div>)}</dl></Section>
       <Section id="cv-academic" title="학회·학술지 활동"><Roles rows={academic} /></Section>
       <Section id="cv-awards" title="수상과 감사패"><ul className="cv-awards">{cv.awards.map((a)=><li key={a.title+a.note}><strong>{a.title}{a.date && ` (${a.date})`}</strong>{a.note && <p>{a.note}</p>}</li>)}</ul></Section>
