@@ -143,20 +143,20 @@ export type Column = {
 };
 
 export const columns: Column[] = [
-  { title: "포용금융, ‘시혜’에서 ‘시장’으로", outlet: "내일신문 「경제시평」", date: "2026.04.03", url: "https://www.naeil.com/news/printP/583836" },
-  { title: "정책금융, 관행 넘어 과학으로", outlet: "내일신문 「경제시평」", date: "2026.03.12", url: "https://www.naeil.com/news/printP/580969" },
-  { title: "신용의 위기, 신호가 소음이 될 때", outlet: "내일신문 「경제시평」", date: "2026.02.04", url: "https://www.naeil.com/news/printP/577028" },
-  { title: "K-컬처의 비상과 1%대 저성장", outlet: "내일신문 「경제시평」", date: "2026.01.06", url: "https://www.naeil.com/news/printP/573285" },
-  { title: "금융포용이 만든 역설", outlet: "내일신문 「경제시평」", date: "2025.12.03", url: "https://www.naeil.com/news/printP/569604" },
-  { title: "암호화폐의 명과 암", outlet: "내일신문 「경제시평」", date: "2025.11.05", url: "https://www.naeil.com/news/printP/566527" },
-  { title: "최저치 경신한 구인배율 충격", outlet: "내일신문 「경제시평」", date: "2025.10.10", url: "https://www.naeil.com/news/printP/563546" },
-  { title: "‘신디지털 디바이드’를 우려한다", outlet: "내일신문 「경제시평」", date: "2025.09.03", url: "https://www.naeil.com/news/printP/559930" },
-  { title: "관세협상의 그림자와 빛", outlet: "내일신문 「경제시평」", date: "2025.08.06", url: "https://www.naeil.com/news/printP/557137" },
-  { title: "모두가 패자가 되는 사회", outlet: "내일신문 「경제시평」", date: "2025.07.02", url: "https://www.naeil.com/news/printP/553100" },
-  { title: "‘사실’에 기반한 정책을 기대한다", outlet: "내일신문 「경제시평」", date: "2025.06.05", url: "https://www.naeil.com/news/printP/550237" },
-  { title: "‘다크 패턴’ 디지털 유혹의 기술", outlet: "내일신문 「경제시평」", date: "2025.05.09", url: "https://www.naeil.com/news/printP/547349" },
-  { title: "청년에게 전가되는 불공정한 미래", outlet: "내일신문 「경제시평」", date: "2025.04.04", url: "https://www.naeil.com/news/printP/543559" },
-  { title: "한은의 금리인하, 우려와 대응", outlet: "내일신문 「경제시평」", date: "2025.03.07", url: "https://www.naeil.com/news/printP/540258" },
+  { title: "포용금융, ‘시혜’에서 ‘시장’으로", outlet: "내일신문 「경제시평」", date: "2026.04.03", url: "https://www.naeil.com/news/read/583836" },
+  { title: "정책금융, 관행 넘어 과학으로", outlet: "내일신문 「경제시평」", date: "2026.03.12", url: "https://www.naeil.com/news/read/580969" },
+  { title: "신용의 위기, 신호가 소음이 될 때", outlet: "내일신문 「경제시평」", date: "2026.02.04", url: "https://www.naeil.com/news/read/577028" },
+  { title: "K-컬처의 비상과 1%대 저성장", outlet: "내일신문 「경제시평」", date: "2026.01.06", url: "https://www.naeil.com/news/read/573285" },
+  { title: "금융포용이 만든 역설", outlet: "내일신문 「경제시평」", date: "2025.12.03", url: "https://www.naeil.com/news/read/569604" },
+  { title: "암호화폐의 명과 암", outlet: "내일신문 「경제시평」", date: "2025.11.05", url: "https://www.naeil.com/news/read/566527" },
+  { title: "최저치 경신한 구인배율 충격", outlet: "내일신문 「경제시평」", date: "2025.10.10", url: "https://www.naeil.com/news/read/563546" },
+  { title: "‘신디지털 디바이드’를 우려한다", outlet: "내일신문 「경제시평」", date: "2025.09.03", url: "https://www.naeil.com/news/read/559930" },
+  { title: "관세협상의 그림자와 빛", outlet: "내일신문 「경제시평」", date: "2025.08.06", url: "https://www.naeil.com/news/read/557137" },
+  { title: "모두가 패자가 되는 사회", outlet: "내일신문 「경제시평」", date: "2025.07.02", url: "https://www.naeil.com/news/read/553100" },
+  { title: "‘사실’에 기반한 정책을 기대한다", outlet: "내일신문 「경제시평」", date: "2025.06.05", url: "https://www.naeil.com/news/read/550237" },
+  { title: "‘다크 패턴’ 디지털 유혹의 기술", outlet: "내일신문 「경제시평」", date: "2025.05.09", url: "https://www.naeil.com/news/read/547349" },
+  { title: "청년에게 전가되는 불공정한 미래", outlet: "내일신문 「경제시평」", date: "2025.04.04", url: "https://www.naeil.com/news/read/543559" },
+  { title: "한은의 금리인하, 우려와 대응", outlet: "내일신문 「경제시평」", date: "2025.03.07", url: "https://www.naeil.com/news/read/540258" },
 ];
 
 /**
@@ -192,16 +192,17 @@ export type InstituteEssay = {
   outlet: string;
   date: string; // YYYY.MM.DD
   url: string;
+  summary?: string;
 };
 
 export const instituteEssays: InstituteEssay[] = [
-  { title: "최근 ‘빚 탕감’ 논란과 시사점", outlet: "하나금융연구소 「논단」", date: "2022.08.05", url: "https://www.hanaif.re.kr/boardDetail.do?hmpeSeqNo=35265" },
-  { title: "주택금융정책의 딜레마", outlet: "하나금융연구소 「논단」", date: "2021.07.05", url: "https://www.hanaif.re.kr/boardDetail.do?hmpeSeqNo=34858" },
-  { title: "코로나19와 ‘부채경제’ 시대의 도래", outlet: "하나금융연구소 「논단」", date: "2020.06.05", url: "https://www.hanaif.re.kr/boardDetail.do?hmpeSeqNo=34432" },
-  { title: "한일 고령화의 가계부문 리스크 요인과 대응", outlet: "하나금융연구소 「논단」", date: "2018.10.22", url: "https://www.hanaif.re.kr/boardDetail.do?hmpeSeqNo=33679" },
-  { title: "가계부채 위기와 채무조정제도의 개선", outlet: "하나금융연구소 「논단」", date: "2016.07.11", url: "https://www.hanaif.re.kr/boardDetail.do?hmpeSeqNo=32135" },
-  { title: "최근 경제·사회 이슈와 가계금융의 중요성", outlet: "하나금융연구소 「논단」", date: "2015.10.19", url: "https://www.hanaif.re.kr/boardDetail.do?hmpeSeqNo=31186" },
-  { title: "가계부채 디레버리징(deleveraging)이 필요하다", outlet: "하나금융연구소 「논단」", date: "2012.02.06", url: "https://www.hanaif.re.kr/boardDetail.do?hmpeSeqNo=25108" },
+  { title: "최근 ‘빚 탕감’ 논란과 시사점", outlet: "하나금융연구소 「논단」", date: "2022.08.05", url: "https://biz.kebhana.com/cont/support/support07/support071/__icsFiles/afieldfile/2022/08/16/focus220808.pdf#page=4" },
+  { title: "주택금융정책의 딜레마", outlet: "하나금융연구소 「논단」", date: "2021.07.05", url: "https://biz.hanabank.com/cont/support/support07/support071/__icsFiles/afieldfile/2021/07/06/focus210705.pdf#page=5" },
+  { title: "코로나19와 ‘부채경제’ 시대의 도래", outlet: "하나금융연구소 「논단」", date: "2020.06.05", url: "https://biz.hanabank.com/cont/support/support07/support071/__icsFiles/afieldfile/2020/06/08/focus200605_1.pdf#page=5" },
+  { title: "한·일 고령화의 가계부문 리스크 요인과 대응", outlet: "하나금융연구소 「논단」", date: "2018.10.22", url: "https://biz.kebhana.com/cont/support/support07/support071/__icsFiles/afieldfile/2019/03/22/focus_2018_0821_.pdf#page=5" },
+  { title: "가계부채 위기와 채무조정제도의 개선", outlet: "하나금융연구소 「논단」", date: "2016.07.11", url: "https://www.hanaif.re.kr/boardDetail.do?hmpeSeqNo=32135", summary: "채무자가 다시 생계를 꾸릴 수 있도록 채무조정 방식을 바꾸고, 공적 금융기관이 민간 금융회사의 참여를 이끌 방안을 다뤘습니다." },
+  { title: "최근 경제·사회 이슈와 가계금융의 중요성", outlet: "하나금융연구소 「논단」", date: "2015.10.19", url: "https://www.hanaif.re.kr/boardDetail.do?hmpeSeqNo=31186", summary: "가계가 돈을 빌리고 저축하는 선택이 고령화와 소득불평등에 어떻게 맞물리는지 살피고, 이를 분석할 가계 자료의 필요성을 짚었습니다." },
+  { title: "가계부채 디레버리징(deleveraging)이 필요하다", outlet: "하나금융연구소 「논단」", date: "2012.02.06", url: "https://www.hanaif.re.kr/boardDetail.do?hmpeSeqNo=25108", summary: "가계가 스스로 부채를 줄일 수 있도록 상환 유인을 마련하고, 서민금융으로 저축과 자산 형성을 지원하는 방안을 제안했습니다." },
 ];
 
 /**
