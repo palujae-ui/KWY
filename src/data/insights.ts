@@ -196,7 +196,7 @@ export type InstituteEssay = {
 };
 
 export const instituteEssays: InstituteEssay[] = [
-  { title: "최근 ‘빚 탕감’ 논란과 시사점", outlet: "하나금융연구소 「논단」", date: "2022.08.05", url: "https://biz.kebhana.com/cont/support/support07/support071/__icsFiles/afieldfile/2022/08/16/focus220808.pdf#page=4" },
+  { title: "최근 ‘빚 탕감’ 논란과 시사점", outlet: "하나금융연구소 「논단」", date: "2022.08.05", url: "https://biz.kebhana.com/cont/download/file/focus220808.pdf#page=4" },
   { title: "주택금융정책의 딜레마", outlet: "하나금융연구소 「논단」", date: "2021.07.05", url: "https://biz.hanabank.com/cont/support/support07/support071/__icsFiles/afieldfile/2021/07/06/focus210705.pdf#page=5" },
   { title: "코로나19와 ‘부채경제’ 시대의 도래", outlet: "하나금융연구소 「논단」", date: "2020.06.05", url: "https://biz.hanabank.com/cont/support/support07/support071/__icsFiles/afieldfile/2020/06/08/focus200605_1.pdf#page=5" },
   { title: "한·일 고령화의 가계부문 리스크 요인과 대응", outlet: "하나금융연구소 「논단」", date: "2018.10.22", url: "https://biz.kebhana.com/cont/support/support07/support071/__icsFiles/afieldfile/2019/03/22/focus_2018_0821_.pdf#page=5" },
