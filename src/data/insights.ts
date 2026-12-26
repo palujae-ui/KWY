@@ -18,6 +18,12 @@ export type PolicyActivity = {
   quote?: string;
 };
 
+// 제3차 국민의 금융기본권 실현을 위한 정책토론회(2026.9.10). 국회도서관 뷰어는 표지에서 열린다.
+const assemblySeminarSource = {
+  label: "국회도서관 자료집 원문(발제 1·34쪽부터)",
+  url: "https://www.nanet.go.kr/view/callViewer.do?controlNo=PAMP10000000081264&orgId=dl&linkSysId=NADL",
+};
+
 export const policyActivities: PolicyActivity[] = [
   {
     title: "중소금융업권 포용금융 체감성과 측정·환류 TF",
@@ -58,12 +64,7 @@ export const policyActivities: PolicyActivity[] = [
     summary:
       "공급 실적과 함께 지원 이후의 신용 회복을 평가하는 방안을 제안했습니다.",
     body: [],
-    sources: [
-      {
-        label: "국회 공식 발제 기록",
-        url: "https://ampos.nanet.go.kr/materialSeminarDetail.do?control_no=PAMP10000000081264",
-      },
-    ],
+    sources: [assemblySeminarSource],
   },
   {
     title: "신용평가체계 개편 T/F",
@@ -229,12 +230,7 @@ export const mediaPatches: Record<string, Partial<MediaAppearance>> = {
     context:
       "유경원 교수는 정책서민금융의 성과를 공급액뿐 아니라 지원 이후의 신용 회복과 제도권 금융 이용으로도 평가해야 한다고 제안했습니다.",
     quotes: [],
-    links: [
-      {
-        label: "국회 공식 발제 기록",
-        url: "https://ampos.nanet.go.kr/materialSeminarDetail.do?control_no=PAMP10000000081264",
-      },
-    ],
+    links: [assemblySeminarSource],
   },
 };
 
