@@ -66,11 +66,25 @@ export default async function InsightsPage() {
             desc="기관과 역할, 그리고 확인할 수 있는 공개 근거를 함께 적었습니다."
           />
           <nav aria-label="정책 활동 바로가기" className="-mt-6 mb-6 flex flex-wrap gap-x-6">
+            <a href="#seoul-advisory" className="link inline-flex min-h-11 items-center text-sm font-semibold">최근 정책 자문 보기 →</a>
             <a href="#recent-research-projects" className="link inline-flex min-h-11 items-center text-sm font-semibold">최근 연구용역 3건 보기 →</a>
             <a href="#presentations" className="link inline-flex min-h-11 items-center text-sm font-semibold">주요 발표 보기 →</a>
-            <a href="#seoul-advisory" className="link inline-flex min-h-11 items-center text-sm font-semibold">주거·소비 정책 자문 보기 →</a>
           </nav>
 
+          <section id="seoul-advisory" className="mt-5 mb-10 scroll-mt-24" aria-labelledby="seoul-heading">
+            <h3 id="seoul-heading" className="text-xl md:text-2xl">최근 정책 자문 · 주거와 소비</h3>
+            <ul className="mt-6 grid gap-x-10 md:grid-cols-2">
+              {cv.pastService.filter((item) => item.group === "recent").map((item) => (
+                <li key={item.org} className="border-t border-slate-300 py-5">
+                  <p className="text-sm font-semibold leading-relaxed text-blue-700">{item.org} · {item.period}</p>
+                  <h4 className="mt-2 text-lg leading-relaxed">{item.title}</h4>
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">{item.description}</p>
+                </li>
+              ))}
+            </ul>
+            <a href="/profile/#past-activities" className="link inline-flex min-h-11 items-center text-sm font-semibold">서울연구원 경제자문단 등 이전 활동 보기</a>
+          </section>
+          <h3 className="mb-5 text-xl md:text-2xl">금융정책 자문과 위원회 활동</h3>
           <ul className="ruled border-y border-slate-200">
             {activities.map((a) => (
               <li key={a.title} className="py-8 grid gap-4 md:grid-cols-[200px_minmax(0,1fr)] md:gap-10">
@@ -135,9 +149,9 @@ export default async function InsightsPage() {
                   <p className="text-sm font-semibold leading-relaxed text-blue-700">{talk.date} · {talk.role}</p>
                   <h4 className="mt-2 text-lg leading-relaxed">{talk.title}</h4>
                   <p className="mt-2 text-base leading-relaxed text-slate-700">{talk.event}{talk.venue && ` (${talk.venue})`}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{talk.summary}</p>
                   {talk.activity && (
                     <>
-                      <p className="mt-3 text-sm leading-relaxed text-slate-600">{talk.activity.summary}</p>
                       <div className="mt-1 flex flex-wrap gap-x-5">
                         {talk.activity.sources.map((source) => source.url && (
                           <a key={source.url} href={source.url} className="link inline-flex min-h-11 items-center text-sm font-semibold" target="_blank" rel="noreferrer">
@@ -153,19 +167,6 @@ export default async function InsightsPage() {
                 </li>
               ))}
             </ul>
-          </section>
-          <section id="seoul-advisory" className="mt-12 scroll-mt-24" aria-labelledby="seoul-heading">
-            <h3 id="seoul-heading" className="text-xl md:text-2xl">주거와 소비에 관한 정책 자문</h3>
-            <ul className="mt-6 grid gap-x-10 md:grid-cols-2">
-              {cv.pastService.filter((item) => item.title).map((item) => (
-                <li key={item.org} className="border-t border-slate-300 py-5">
-                  <p className="text-sm font-semibold leading-relaxed text-blue-700">{item.org} · {item.period}</p>
-                  <h4 className="mt-2 text-lg leading-relaxed">{item.title}</h4>
-                  <p className="mt-2 text-base leading-relaxed text-slate-700">{item.description}</p>
-                </li>
-              ))}
-            </ul>
-            <a href="/profile/#past-activities" className="link inline-flex min-h-11 items-center text-sm font-semibold">서울연구원 경제자문단 등 이전 활동 보기</a>
           </section>
           <a href="/profile/#past-research" className="link mt-6 inline-flex min-h-11 items-center text-sm font-semibold">채무조정·미소금융·개발금융 등 이전 주요 정책연구 보기</a>
         </div>
