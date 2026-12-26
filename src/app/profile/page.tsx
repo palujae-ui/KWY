@@ -22,12 +22,12 @@ export const metadata: Metadata = {
 
 export const revalidate = 10;
 
-function ActivityList({ rows }: { rows: CareerItem[] }) {
+function ActivityList({ rows }: { rows: (Pick<CareerItem, "org" | "role"> & { period: string })[] }) {
   return (
     <ul className="grid gap-x-8 md:grid-cols-2">
       {rows.map((c) => (
-        <li key={`${c.org}-${c.role}-${c.from}`} className="border-t border-slate-200 py-4">
-          <p className="num text-sm text-slate-500">{c.from}–{c.to ?? "현재"}</p>
+        <li key={`${c.org}-${c.role}-${c.period}`} className="border-t border-slate-200 py-4">
+          <p className="num text-sm text-slate-500">{c.period}</p>
           <p className="mt-1 font-semibold text-slate-900">{c.org}</p>
           <p className="mt-1 text-sm leading-relaxed text-slate-600">{c.role}</p>
         </li>
@@ -49,13 +49,17 @@ export default async function ProfilePage() {
     publications.filter((p) => p.type === "해외저널").length
   );
   const appointments = career.filter((c) => !c.primary);
-  const current = appointments.filter((c) => c.to === null);
-  const past = appointments.filter((c) => c.to !== null).sort((a, b) =>
+  const current = appointments.filter((c) => c.to === null || c.to >= cv.updated);
+  const past = appointments.filter((c) => c.to !== null && c.to < cv.updated).sort((a, b) =>
     (b.to ?? "").localeCompare(a.to ?? "") || b.from.localeCompare(a.from)
   );
+  function dated(c: CareerItem) {
+    const period = c.from === c.to ? c.from : c.from.slice(0, 7) + "–" + (c.to?.slice(0, 7) ?? "현재");
+    return { ...c, period };
+  }
   const activityGroups = [
-    { id: "current-activities", title: "현재 활동", rows: current },
-    { id: "past-activities", title: "종료 활동", rows: past },
+    { id: "current-activities", title: "현재 활동", rows: current.map(dated) },
+    { id: "past-activities", title: "종료 활동", rows: past.map(dated) },
   ];
   return (
     <>
@@ -68,6 +72,8 @@ export default async function ProfilePage() {
         <nav aria-label="경력 항목 바로가기" className="container-kwy flex flex-wrap gap-x-6 gap-y-1 py-3">
           <a href="#current-activities" className="link inline-flex min-h-11 items-center text-sm font-semibold">현재 활동</a>
           <a href="#past-activities" className="link inline-flex min-h-11 items-center text-sm font-semibold">종료 활동</a>
+          <a href="#research-appointment" className="link inline-flex min-h-11 items-center text-sm font-semibold">객원연구위원 선정</a>
+          <a href="/insights/#presentations" className="link inline-flex min-h-11 items-center text-sm font-semibold">주요 발표</a>
           <a href="#selected-awards" className="link inline-flex min-h-11 items-center text-sm font-semibold">주요 수상</a>
           <a href="#past-research" className="link inline-flex min-h-11 items-center text-sm font-semibold">주요 정책연구</a>
           <a href="/cv/#cv-projects" className="link inline-flex min-h-11 items-center text-sm font-semibold">연구용역·자문 이력</a>
@@ -86,6 +92,11 @@ export default async function ProfilePage() {
               </div>
             ))}
           </div>
+          <aside id="research-appointment" aria-labelledby="appointment-heading" className="mt-10 scroll-mt-24 border-l-2 border-blue-600 bg-slate-50 px-5 py-5 md:px-7">
+            <p className="text-sm font-semibold text-blue-700">{cv.researchAppointment.date} 선정 · {cv.researchAppointment.start}</p>
+            <h3 id="appointment-heading" className="mt-2 text-xl leading-relaxed">{cv.researchAppointment.org} 객원연구위원</h3>
+            <p className="mt-2 text-base leading-relaxed text-slate-700">{cv.researchAppointment.topic}</p>
+          </aside>
           <div className="mt-10 max-w-3xl">
             <h3 className="text-base font-semibold">향후 연구 방향</h3>
             <p className="mt-2 text-base leading-relaxed text-slate-600">{staticProfile.futureResearch}</p>
@@ -150,22 +161,6 @@ export default async function ProfilePage() {
         </div>
       </section>
 
-      <section id="selected-awards" className="section-y scroll-mt-24 border-b border-slate-200/80">
-        <div className="container-kwy">
-          <SectionTitle kicker="Honors" title="주요 수상" />
-          <ul className="grid gap-x-10 md:grid-cols-2">
-            {cv.awards.filter((a) => a.featuredOnProfile).map((a) => (
-              <li key={a.title} className="min-w-0 border-t border-slate-200 py-5">
-                <p className="num text-sm text-slate-500">{a.date}</p>
-                <h3 className="mt-2 text-lg leading-relaxed">{a.title}</h3>
-                {a.note && <p className="mt-2 text-sm leading-relaxed text-slate-600">{a.note}</p>}
-              </li>
-            ))}
-          </ul>
-          <a href="/cv/#cv-awards" className="link mt-4 inline-flex min-h-11 items-center text-sm font-semibold">전체 수상 이력 보기</a>
-        </div>
-      </section>
-
       {/* 경력 타임라인 */}
       <section className="section-y border-b border-slate-200/80">
         <div className="container-kwy">
@@ -206,7 +201,13 @@ export default async function ProfilePage() {
             <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`} className="mt-12 scroll-mt-24">
               <h3 id={`${group.id}-heading`} className="border-b-2 border-slate-800 pb-3 text-2xl">{group.title}</h3>
               <h4 className="mb-4 mt-6 text-lg">정책·공공 활동{group.id === "past-activities" && " 및 연구 자문"}</h4>
-              <ActivityList rows={group.rows.filter((c) => cv.policyOrgs.includes(c.org))} />
+              <ActivityList rows={group.id === "past-activities"
+                ? [
+                    ...cv.pastService.map((item) => ({ ...item, end: item.sortDate })),
+                    ...group.rows.filter((c) => cv.policyOrgs.includes(c.org)).map((c) => ({ ...c, end: c.to ?? "" })),
+                  ].sort((a, b) => b.end.localeCompare(a.end))
+                : group.rows.filter((c) => cv.policyOrgs.includes(c.org))} />
+              {group.id === "past-activities" && <a className="link mt-3 inline-flex min-h-11 items-center text-sm font-semibold" href="/insights/#seoul-advisory">주거·소비 정책 자문 보기</a>}
               <h4 className="mb-4 mt-8 text-lg">학회·학술지 활동</h4>
               <ActivityList rows={group.rows.filter((c) => !cv.policyOrgs.includes(c.org))} />
             </section>
@@ -214,9 +215,25 @@ export default async function ProfilePage() {
         </div>
       </section>
 
+      <section id="selected-awards" className="section-y scroll-mt-24 border-b border-slate-200/80">
+        <div className="container-kwy">
+          <SectionTitle kicker="Honors" title="주요 수상" />
+          <ul className="grid gap-x-10 md:grid-cols-2">
+            {cv.awards.filter((a) => a.featuredOnProfile).map((a) => (
+              <li key={a.title} className="min-w-0 border-t border-slate-200 py-5">
+                <p className="num text-sm text-slate-500">{a.date}</p>
+                <h3 className="mt-2 text-lg leading-relaxed">{a.title}</h3>
+                {a.note && <p className="mt-2 text-sm leading-relaxed text-slate-600">{a.note}</p>}
+              </li>
+            ))}
+          </ul>
+          <a href="/cv/#cv-awards" className="link mt-4 inline-flex min-h-11 items-center text-sm font-semibold">전체 수상 이력 보기</a>
+        </div>
+      </section>
+
       <section id="past-research" className="section-y scroll-mt-24 border-b border-slate-200/80 bg-white">
         <div className="container-kwy">
-          <SectionTitle kicker="Policy Research" title="주요 정책연구 경험" desc="가계의 자산과 불평등, 채무조정과 미소금융, 개발도상국의 금융제도를 연구해 왔습니다." />
+          <SectionTitle kicker="Policy Research" title="주요 정책연구 경험" desc="가계자산과 불평등, 채무조정·미소금융, 개발도상국의 금융제도를 다룬 연구에서 출발해 최근에는 정책서민금융의 성과와 혼합금융을 연구하고 있습니다." />
           <p className="mb-6 text-sm leading-relaxed text-slate-500">{cv.pastResearchNote}</p>
           <ul className="grid gap-x-10 md:grid-cols-2">
             {cv.pastResearch.map((p) => (
@@ -224,7 +241,7 @@ export default async function ProfilePage() {
                 <p className="num text-sm text-slate-500">{p.year}</p>
                 <h3 className="mt-2 text-lg leading-relaxed">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{p.org} · {p.role}</p>
-                <p className="mt-3 text-base leading-relaxed text-slate-700">{p.topic}</p>
+                {(p.publicationId === 100008 || p.publicationId === 100013) && <p className="mt-3 text-base leading-relaxed text-slate-700">{p.topic}</p>}
               </li>
             ))}
           </ul>

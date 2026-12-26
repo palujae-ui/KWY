@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import cv from "@/data/cv.json";
 import { baseOpenGraph } from "@/lib/site";
 import Link from "next/link";
 import { trajectory } from "@/data/career";
@@ -89,6 +90,11 @@ export default async function Home() {
                 <Arrow />
               </Link>
             </div>
+
+            <Link href="/profile/#research-appointment" className="mt-4 inline-flex flex-wrap items-baseline gap-x-2 gap-y-1 border-l-2 border-blue-600 pl-3 text-sm leading-relaxed text-slate-700 hover:underline">
+              <span className="font-semibold text-blue-700">예금보험공사 {cv.researchAppointment.role}</span>
+              <span>{cv.researchAppointment.start}</span>
+            </Link>
 
             <div className="mt-8 flex items-baseline gap-3 flex-wrap">
               <span className="font-serif text-xl font-semibold text-slate-900">{profile.nameKo}</span>
@@ -223,7 +229,7 @@ export default async function Home() {
                 {forthcoming.authors} · {forthcoming.venue}
               </p>
               <p className="mt-1 text-sm text-slate-500">
-                {forthcoming.status} · {forthcoming.note}
+                {forthcoming.note}
               </p>
             </div>
           </aside>
