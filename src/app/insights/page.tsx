@@ -138,11 +138,16 @@ export default async function InsightsPage() {
                   {talk.activity && (
                     <>
                       <p className="mt-3 text-sm leading-relaxed text-slate-600">{talk.activity.summary}</p>
-                      {talk.activity.sources.map((source) => source.url && (
-                        <a key={source.url} href={source.url} className="link mt-1 inline-flex min-h-11 items-center text-sm font-semibold" target="_blank" rel="noreferrer">
-                          {source.label} ↗
+                      <div className="mt-1 flex flex-wrap gap-x-5">
+                        {talk.activity.sources.map((source) => source.url && (
+                          <a key={source.url} href={source.url} className="link inline-flex min-h-11 items-center text-sm font-semibold" target="_blank" rel="noreferrer">
+                            {source.label} ↗
+                          </a>
+                        ))}
+                        <a href="https://www.kukinews.com/article/view/kuk202609100221" className="link inline-flex min-h-11 items-center text-sm font-semibold" target="_blank" rel="noreferrer">
+                          발제 관련 보도(쿠키뉴스) ↗
                         </a>
-                      ))}
+                      </div>
                     </>
                   )}
                 </li>
