@@ -34,7 +34,7 @@ export type Publication = {
   doi?: string;
 };
 
-/** 2026.12.03 학술지·KCI 대조 및 저자 확인 CV와 공유하는 서지. */
+/** 2026.12.31 학술지·KCI 대조 및 저자 확인 CV와 공유하는 서지. */
 export const publications: Publication[] = cv.publications
   .filter((p) => p.type !== "게재 확정" && p.type !== "저서")
   .map((p) => ({
@@ -53,11 +53,11 @@ const titleKey = (title: string) => title.toLowerCase().replace(/[^a-z0-9가-힣
 
 /** 기존 DB의 추가 연구는 보존하고, 확인된 기존 서지는 CV 기준으로 동기화한다. */
 export function mergeCvPublications(rows: Publication[]): Publication[] {
-  const known = new Set(publications.map((p) => titleKey(p.title)));
-  const accepted = cv.publications.find((p) => p.type === "게재 확정")!;
+  // 발간·게재 확정·저서 모두 CV에서 관리한다. 확정 목록은 비어 있을 수 있다.
+  const known = new Set(cv.publications.map((p) => titleKey(p.title)));
   return [
     ...publications.map((p) => ({ ...p, featured: rows.find((r) => r.id === p.id)?.featured ?? featuredIds.includes(p.id) })),
-    ...rows.filter((r) => r.id > 77 && !known.has(titleKey(r.title)) && titleKey(r.title) !== titleKey(accepted.title)),
+    ...rows.filter((r) => r.id > 77 && !known.has(titleKey(r.title))),
   ];
 }
 
