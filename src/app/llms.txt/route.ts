@@ -2,7 +2,7 @@ import { SITE_URL } from "@/lib/site";
 import { profile } from "@/data/profile";
 import { trajectory, education } from "@/data/career";
 import { instituteEssays, policyActivities } from "@/data/insights";
-import { selectedThemes, forthcoming } from "@/data/selected";
+import { selectedThemes, pendingPapers } from "@/data/selected";
 import { buildFaq, buildHomeFaq } from "@/data/faq";
 import { getPublications, getMedia } from "@/lib/content";
 
@@ -39,7 +39,7 @@ export async function GET() {
 - 직위: ${profile.title}
 - 이메일: ${profile.contact.email}
 - 연구실: ${profile.contact.office}, 전화 ${profile.contact.phone}
-- 논문·보고서: ${pubs.length}편 (해외 저널 ${intl}편)
+- 논문·보고서: ${pubs.length}편 (국내 저널 ${pubs.filter((p) => p.type === "국내저널").length}편, 해외 저널 ${intl}편, 보고서 ${pubs.filter((p) => p.type === "보고서").length}편)
 
 ## 학력
 
@@ -65,11 +65,7 @@ ${selectedThemes
   )
   .join("\n\n")}
 
-### 게재 확정
-
-- ${forthcoming.authors}, 「${forthcoming.title}」, ${forthcoming.venue}. ${forthcoming.status} · ${forthcoming.note}.${forthcoming.url ? ` ${forthcoming.url}` : " (발간 전이므로 원문 링크 없음)"}
-
-## 정책 활동 (기관 · 역할 · 공개 근거)
+${pendingPapers.length ? `### 게재 확정\n\n${pendingPapers.map((p) => `- ${p.title} — ${p.detail}`).join("\n")}\n\n` : ""}## 정책 활동 (기관 · 역할 · 공개 근거)
 
 ${policyActivities
   .map(
@@ -118,7 +114,7 @@ ${instituteEssays.map((e) => `- ${e.title} (${e.date}) ${e.url}`).join("\n")}
 
 ## 페이지
 
-- [홈](${SITE_URL}/): 정체성 문장, 대표 연구(세 주제), 게재 확정 논문, 정책 활동, 연구 FAQ
+- [홈](${SITE_URL}/): 정체성 문장, 대표 연구(세 주제), 정책 활동, 연구 FAQ
 - [약력](${SITE_URL}/profile/): 학력·경력 전체와 FAQ
 - [연구](${SITE_URL}/research/): 논문·보고서 ${pubs.length}편 전체 목록
 - [정책·기고](${SITE_URL}/insights/): 정책 활동, 내일신문 「경제시평」 칼럼, 언론 인용

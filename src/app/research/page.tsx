@@ -4,14 +4,14 @@ import { getPublications } from "@/lib/content";
 import PageHero from "@/components/PageHero";
 import ResearchList from "@/components/ResearchList";
 import BackToTop from "@/components/BackToTop";
-import { forthcoming } from "@/data/selected";
+import { pendingPapers } from "@/data/selected";
 import JsonLd from "@/components/JsonLd";
 import { researchListSchema, breadcrumbSchema } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "연구",
   description:
-    "유경원 교수의 논문·보고서 전체 목록. 가계금융(소비·저축·부채)과 포용금융(금융 접근·채무조정·신용평가), 고령화와 금융제도, 소득분배 연구를 주제·유형별로 찾을 수 있습니다.",
+    "유경원 교수의 논문·보고서 전체 목록. 『금융안정연구』 27권 2호에 실린 자산불평등과 가계부채의 상호작용 연구를 포함합니다. 가계금융(소비·저축·부채)과 포용금융(금융 접근·채무조정·신용평가), 고령화와 금융제도, 소득분배 연구를 주제·유형별로 찾을 수 있습니다.",
   alternates: { canonical: "/research/", types: { "application/rss+xml": "/rss.xml" } },
   openGraph: { ...baseOpenGraph, url: "/research/" },
 };
@@ -31,20 +31,13 @@ export default async function ResearchPage() {
 
       <section className="section-y">
         <div className="container-kwy">
-          <aside
-            aria-label="게재 확정 논문"
-            className="mb-3 grid gap-2 md:grid-cols-[140px_minmax(0,1fr)] md:gap-8 bg-white border border-slate-200 px-6 py-5"
-          >
-            <p className="text-xs font-semibold tracking-[0.14em] text-blue-600 md:pt-1">{forthcoming.status}</p>
-            <div>
-              <p className="font-serif text-[1.05rem] font-semibold text-slate-900 leading-snug">
-                「{forthcoming.title}」
-              </p>
-              <p className="mt-1 text-sm text-slate-600">
-                {forthcoming.authors} · {forthcoming.venue} · {forthcoming.note}
-              </p>
-            </div>
-          </aside>
+          {pendingPapers.map((paper) => (
+            <aside key={paper.id} aria-label="게재 확정 논문" className="my-8 border border-slate-200 bg-white px-6 py-5">
+              <p className="text-xs font-semibold text-blue-600">게재 확정</p>
+              <p className="mt-2 font-serif text-lg font-semibold text-slate-900">{paper.title}</p>
+              <p className="mt-1 text-sm text-slate-600">{paper.detail}</p>
+            </aside>
+          ))}
           <div className="mb-8 flex flex-wrap items-center gap-x-6">
             <a href="/insights/#presentations" className="link inline-flex min-h-11 items-center text-base font-semibold">
               주요 정책·학술 발표 보기 →

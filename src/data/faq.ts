@@ -12,7 +12,6 @@
  * 두 페이지에 중복 게시하지 않기 위함.
  */
 import { profile } from "@/data/profile";
-import { forthcoming } from "@/data/selected";
 
 export type FaqItem = { q: string; a: string };
 
@@ -33,7 +32,7 @@ export function buildHomeFaq(): FaqItem[] {
     },
     {
       q: "유경원 교수의 최근 연구는 무엇인가요?",
-      a: `유경원 교수가 교신저자로 참여한 「${forthcoming.title}」(${forthcoming.authors.replace(" · ", "·")}, ${forthcoming.venue})이 ${forthcoming.status}되어 ${forthcoming.note}입니다. 최근에는 공적 채무조정 이후 자영업자의 재기(2026), 가계부채 규제가 금융안정과 소득분배에 미치는 영향(2024), 디지털 금융소외의 원인(2024)을 연구했습니다.`,
+      a: "유경원 교수는 정지수 박사와 함께 OECD 38개국의 1980~2023년 자료로 자산불평등과 가계부채가 서로 어떤 영향을 주는지 분석했습니다. 이 연구는 『금융안정연구』 제27권 제2호(2026년 12월, 123–171쪽)에 실렸으며, 유경원 교수가 교신저자입니다. 공적 채무조정 이후 과중채무 자영업자의 재기와 연체 행태도 연구했습니다.",
     },
   ];
 }

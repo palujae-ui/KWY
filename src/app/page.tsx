@@ -4,7 +4,7 @@ import { baseOpenGraph } from "@/lib/site";
 import Link from "next/link";
 import { trajectory } from "@/data/career";
 import { policyActivities } from "@/data/insights";
-import { selectedThemes, forthcoming } from "@/data/selected";
+import { selectedThemes, pendingPapers } from "@/data/selected";
 import { profile as staticProfile } from "@/data/profile";
 import { getPublications, getProfile, getMedia } from "@/lib/content";
 import SectionTitle from "@/components/SectionTitle";
@@ -208,27 +208,13 @@ export default async function Home() {
             ))}
           </div>
 
-          {/* 게재 확정 */}
-          <aside
-            aria-label="게재 확정 논문"
-            className="mt-14 grid gap-3 md:grid-cols-[160px_minmax(0,1fr)] md:gap-10 bg-white border border-slate-200 px-6 py-6 md:px-8 md:py-7"
-          >
-            <p className="text-xs font-semibold tracking-[0.14em] text-blue-600 md:pt-1">
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-blue-600 mr-2 align-middle" />
-              {forthcoming.status}
-            </p>
-            <div>
-              <p className="font-serif text-lg md:text-xl font-semibold text-slate-900 leading-snug">
-                「{forthcoming.title}」
-              </p>
-              <p className="mt-2 text-sm text-slate-600">
-                {forthcoming.authors} · {forthcoming.venue}
-              </p>
-              <p className="mt-1 text-sm text-slate-500">
-                {forthcoming.note}
-              </p>
-            </div>
-          </aside>
+          {pendingPapers.map((paper) => (
+            <aside key={paper.id} aria-label="게재 확정 논문" className="my-8 border border-slate-200 bg-white px-6 py-5">
+              <p className="text-xs font-semibold text-blue-600">게재 확정</p>
+              <p className="mt-2 font-serif text-lg font-semibold text-slate-900">{paper.title}</p>
+              <p className="mt-1 text-sm text-slate-600">{paper.detail}</p>
+            </aside>
+          ))}
 
           <div className="mt-10">
             <Link href="/research" className="link inline-flex items-center gap-2 text-sm font-semibold">

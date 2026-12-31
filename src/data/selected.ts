@@ -1,3 +1,8 @@
+import cv from "./cv.json";
+
+export const pendingPapers = cv.publications.filter((p) => p.type === "게재 확정");
+export const wealthPaper = cv.publications.find((p) => p.id === 100001)!;
+
 /**
  * 홈 「대표 연구」 — 세 주제 묶음 (2026.12 교수님 요청 「홈페이지 게시 자료 목록」 기준)
  * 제목·설명·링크는 교수님이 정리해 준 문구와 공개 출처를 그대로 쓴다. PDF는 사이트에 올리지 않는다.
@@ -30,6 +35,15 @@ export const selectedThemes: SelectedTheme[] = [
     "lede": "가계부채·저축·자산 형성을 중심으로, 소득의 불확실성과 생애주기 변화가 가계의 금융 선택에 미치는 영향을 연구합니다.",
     "works": [
       {
+        title: wealthPaper.title,
+        year: wealthPaper.ym.slice(0, 4),
+        desc: "정지수·유경원(교신저자), 『금융안정연구』 27(2), 123–171쪽. OECD 38개국 자료로 자산불평등과 가계부채의 양방향 관계를 분석했습니다.",
+        links: [
+          { label: "KCI 초록·서지", url: "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003422398" },
+          { label: "DOI", url: "https://doi.org/" + wealthPaper.doi }
+        ]
+      },
+      {
         "title": "Precautionary Behavior, Migrant Networks, and Household Consumption Decisions: An Empirical Analysis Using Household Panel Data from Rural China",
         "year": "2007",
         "desc": "중국 농촌 가계가 소득 위험에 대비하는 방식을 분석한 ReStat 공동연구.",
@@ -55,7 +69,7 @@ export const selectedThemes: SelectedTheme[] = [
       {
         "title": "민간신용과 소득분배 관계에 대한 실증연구: 가계부채와 소득 불평등 관계를 중심으로",
         "year": "2024",
-        "desc": "OECD 국가 패널과 한국의 시계열 자료로 가계부채와 소득 불평등의 관계를 분석한 최근 연구.",
+        "desc": "OECD 국가 패널과 한국의 시계열 자료로 가계부채와 소득 불평등의 관계를 분석한 연구.",
         "links": [
           {
             "label": "저널·DOI",
@@ -153,16 +167,3 @@ export const selectedThemes: SelectedTheme[] = [
     ]
   }
 ];
-
-/**
- * 게재 확정 논문 — 공식 발간 전에는 링크 없이 표기한다(원고 업로드 금지).
- * 발간 후 url 을 채우고 status 를 "발간" 으로 바꾼다.
- */
-export const forthcoming = {
-  status: "게재 확정",
-  title: "자산불평등과 가계부채의 상호작용: 자산-부채 경로와 제도적 효과를 중심으로",
-  authors: "정지수 · 유경원(교신저자)",
-  venue: "『금융안정연구』 제27권 제2호",
-  note: "2026년 12월 31일 발간 예정",
-  url: undefined as string | undefined,
-};
