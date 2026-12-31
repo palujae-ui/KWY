@@ -9,7 +9,7 @@ import { SITE_URL } from "@/lib/site";
 import { profile } from "@/data/profile";
 import { education, career } from "@/data/career";
 import { publications, type Publication } from "@/data/publications";
-import { selectedThemes, forthcoming } from "@/data/selected";
+import { selectedThemes, wealthPaper } from "@/data/selected";
 import { policyActivities, type MediaAppearance } from "@/data/insights";
 
 /** 사이트 전체에서 이 URI 하나로 인물을 가리킨다(엔티티 통합). */
@@ -163,6 +163,20 @@ export function websiteSchema() {
   };
 }
 
+const wealthMetadata = {
+  creativeWorkStatus: "Published",
+  datePublished: "2026-12",
+  author: [{ "@type": "Person", name: "정지수" }, { "@id": PERSON_ID }],
+  pageStart: 123,
+  pageEnd: 171,
+  url: "https://doi.org/" + wealthPaper.doi,
+  identifier: { "@type": "PropertyValue", propertyID: "DOI", value: wealthPaper.doi },
+  isPartOf: {
+    "@type": "PublicationIssue", issueNumber: "2",
+    isPartOf: { "@type": "PublicationVolume", volumeNumber: "27", isPartOf: { "@type": "Periodical", name: wealthPaper.venue } },
+  },
+};
+
 /** 논문 1건 → ScholarlyArticle. ym 은 YYYYMM 또는 YYYY. */
 function articleSchema(p: Publication) {
   const year = p.ym.slice(0, 4);
@@ -175,6 +189,7 @@ function articleSchema(p: Publication) {
     author: { "@id": PERSON_ID },
     isPartOf: { "@type": "Periodical", name: p.venue },
     about: p.topics,
+    ...(p.doi === wealthPaper.doi ? wealthMetadata : {}),
     inLanguage: p.type === "해외저널" ? "en" : "ko-KR",
     ...(p.award ? { award: p.award } : {}),
   };
@@ -295,7 +310,7 @@ function doiOf(url: string): string | null {
 }
 
 /**
- * 홈 — 대표 연구(세 주제)와 게재 확정 논문.
+ * 홈 — 대표 연구(세 주제).
  * 각 연구에 공개 출처 URL·DOI 를 붙여 답변엔진이 1차 출처로 연결할 수 있게 한다.
  */
 export function homeSchema() {
@@ -312,28 +327,11 @@ export function homeSchema() {
         about: t.title,
         url: w.links[0].url,
         ...(w.links.length > 1 ? { sameAs: w.links.slice(1).map((l) => l.url) } : {}),
+        ...(doi === wealthPaper.doi ? { ...wealthMetadata, sameAs: [w.links[0].url] } : {}),
         ...(doi ? { identifier: { "@type": "PropertyValue", propertyID: "DOI", value: doi } } : {}),
       };
     })
   );
-
-  const accepted = {
-    "@type": "ScholarlyArticle",
-    name: forthcoming.title,
-    headline: forthcoming.title,
-    creativeWorkStatus: forthcoming.url ? "Published" : "Accepted",
-    author: [
-      { "@type": "Person", name: "정지수" },
-      { "@id": PERSON_ID },
-    ],
-    isPartOf: {
-      "@type": "PublicationIssue",
-      issueNumber: "2",
-      isPartOf: { "@type": "PublicationVolume", volumeNumber: "27", isPartOf: { "@type": "Periodical", name: "금융안정연구" } },
-    },
-    ...(forthcoming.url ? { url: forthcoming.url } : {}),
-    inLanguage: "ko-KR",
-  };
 
   return {
     "@context": "https://schema.org",
@@ -349,8 +347,8 @@ export function homeSchema() {
     hasPart: {
       "@type": "ItemList",
       name: "대표 연구",
-      numberOfItems: works.length + 1,
-      itemListElement: [...works, accepted].map((item, i) => ({
+      numberOfItems: works.length,
+      itemListElement: works.map((item, i) => ({
         "@type": "ListItem",
         position: i + 1,
         item,
